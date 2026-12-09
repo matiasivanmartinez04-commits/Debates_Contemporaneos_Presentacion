@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dispositivo Lúdico-Pedagógico | Debates Contemporáneos</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #f43f5e;
+      --accent-soft: rgba(244, 63, 94, 0.15);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --purple: #a855f7;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .header-logo-wrap {
+      flex-shrink: 0;
+      background: #f8fafc;
+      padding: 0.45rem 0.6rem;
+      border-radius: 14px;
+      border: 3px solid #020617;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .header-logo-wrap:hover {
+      transform: scale(1.04);
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+    }
+
+    .header-logo {
+      height: 108px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .header-text {
+      text-align: left;
+    }
+
+    header h1 {
+      font-size: clamp(1.3rem, 3.4vw, 1.75rem);
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+      line-height: 1.25;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: clamp(0.86rem, 2.1vw, 0.98rem);
+    }
+
+    /* Modal / Lightbox para ver el logo ampliado */
+    .logo-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      cursor: zoom-out;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .logo-modal.open {
+      display: flex;
+    }
+
+    .logo-modal-card {
+      background: #f8fafc;
+      border: 4px solid #020617;
+      border-radius: 18px;
+      padding: 1.4rem 1.8rem;
+      max-width: min(460px, 92vw);
+      max-height: 88vh;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: default;
+    }
+
+    .logo-modal-card img {
+      max-width: 100%;
+      max-height: 68vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-modal-caption {
+      margin-top: 0.9rem;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .logo-modal-close {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .logo-modal-close:hover {
+      background: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background-color: #162032;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      min-height: 42px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1050px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1.2rem;
+      flex: 1;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      font-size: clamp(1.18rem, 3vw, 1.35rem);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      color: #e2e8f0;
+      margin: 1rem 0 0.5rem;
+      font-size: 1.08rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1.2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.styled-list {
+      padding-left: 1.3rem;
+      margin-top: 0.5rem;
+    }
+
+    ul.styled-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Tooltips Glosario Conceptual (Desktop + Táctil Mobile) */
+    .glossary-term {
+      position: relative;
+      display: inline-block;
+      color: #7dd3fc;
+      border-bottom: 1px dashed var(--primary);
+      cursor: help;
+      font-weight: 600;
+    }
+
+    .glossary-term .tooltip-card {
+      visibility: hidden;
+      opacity: 0;
+      width: min(290px, 82vw);
+      background-color: #0b1120;
+      color: var(--text);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      position: fixed;
+      z-index: 300;
+      left: 50%;
+      bottom: 1.2rem;
+      transform: translateX(-50%);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+      font-size: 0.84rem;
+      font-weight: 400;
+      line-height: 1.45;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    @media (min-width: 769px) {
+      .glossary-term .tooltip-card {
+        position: absolute;
+        bottom: 135%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 280px;
+      }
+    }
+
+    .glossary-term .tooltip-card strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.86rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .glossary-term:hover .tooltip-card,
+    .glossary-term:focus .tooltip-card,
+    .glossary-term.active-tip .tooltip-card {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Gráficos Estadísticos */
+    .stats-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 1.4rem;
+      margin-top: 1.2rem;
+      align-items: center;
+    }
+
+    .donut-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #162032;
+      padding: 1.3rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .donut-chart {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) 0% 72%, var(--surface-light) 72% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 0.8rem 0;
+    }
+
+    .donut-hole {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: #162032;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .donut-hole strong {
+      font-size: 1.65rem;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .donut-hole span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      font-size: 0.82rem;
+      margin-top: 0.5rem;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .bar-chart-box {
+      background: #162032;
+      padding: 1.3rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .bar-row {
+      margin-bottom: 1rem;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-light);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.6s ease;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+
+    .kpi-card {
+      background: #162032;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      text-align: center;
+    }
+
+    .kpi-number {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--warning);
+      line-height: 1.2;
+    }
+
+    .kpi-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Selector de Personajes */
+    .character-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .char-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .char-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .char-card.completed {
+      border-color: var(--success);
+    }
+
+    .char-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .char-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .status-tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: var(--surface-light);
+      white-space: nowrap;
+    }
+
+    .status-tag.done {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success);
+    }
+
+    /* Balance de Estrategias */
+    .summary-panel {
+      background: #162032;
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.3rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Carta de Perfil Extendida + Ilustración completa con contorno negro */
+    .profile-sheet {
+      background: #162032;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.3rem;
+      margin-top: 1rem;
+    }
+
+    .profile-banner-wrap {
+      width: 100%;
+      margin-bottom: 1.2rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 3px solid #020617;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 8px 24px rgba(0, 0, 0, 0.65);
+      background: #020617;
+      position: relative;
+    }
+
+    .profile-banner-img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      display: block;
+      filter: contrast(1.04) brightness(0.96);
+    }
+
+    .profile-banner-caption {
+      background: #020617;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 0.5rem 0.9rem;
+      border-top: 2px solid #000000;
+      text-align: right;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .profile-item {
+      background: var(--surface);
+      padding: 0.9rem;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .profile-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+    }
+
+    .game-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-secondary {
+      background: var(--surface-light);
+      color: var(--text);
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      min-height: 40px;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      min-height: 44px;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .conflict-box {
+      background: #162032;
+      border-left: 4px solid var(--warning);
+      padding: 1.2rem 1.3rem;
+      border-radius: 8px;
+      margin-bottom: 1.4rem;
+    }
+
+    .conflict-box p {
+      font-size: 0.96rem;
+      color: #e2e8f0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 1rem;
+    }
+
+    .option-card {
+      background: var(--surface-light);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 1.15rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #3b4b63;
+      transform: translateY(-2px);
+    }
+
+    .option-card:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.15);
+      opacity: 1;
+    }
+
+    .option-title {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.03rem;
+      line-height: 1.3;
+    }
+
+    .consequence-box {
+      margin-top: 1.4rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--success);
+      border-radius: 10px;
+      padding: 1.25rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .consequence-box.critical {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .other-options-panel {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .other-opt-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .other-opt-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .debate-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 3px solid var(--purple);
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .debate-box strong {
+      color: #d8b4fe;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .alert-banner {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 1.15rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .helpline-card {
+      background: #162032;
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .helpline-number {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .sources-list {
+      padding-left: 1.3rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .sources-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .sources-list a {
+      color: var(--primary);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .sources-list a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.4rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    /* Ajustes específicos para pantallas de celular */
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+      }
+
+      .header-text {
+        text-align: center;
+      }
+
+      .header-logo {
+        height: 86px;
+      }
+
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.45rem;
+        padding: 0.65rem;
+      }
+
+      .tab-btn {
+        padding: 0.55rem 0.5rem;
+        font-size: 0.82rem;
+        text-align: center;
+      }
+
+      main {
+        margin: 1rem auto;
+        padding: 0 0.85rem;
+      }
+
+      .card {
+        padding: 1.1rem;
+      }
+
+      .btn-primary {
+        width: 100%;
+        text-align: center;
+      }
+
+      .game-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-logo-wrap" onclick="openLogoModal()" title="Hacé clic para ampliar el escudo">
+        <img src="logo_unlpam.png" alt="Escudo Facultad de Ciencias Exactas y Naturales - UNLPam" class="header-logo" />
+      </div>
+      <div class="header-text">
+        <h1>Narrativas de Vulnerabilidad, Violencias y Salud Mental</h1>
+        <p>Dispositivo Lúdico-Pedagógico Interdisciplinario (Computación + Estadística) • Facultad de Ciencias Exactas y Naturales (UNLPam)</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Visor ampliado del escudo -->
+  <div id="logo-modal" class="logo-modal" onclick="closeLogoModal()">
+    <div class="logo-modal-card" onclick="event.stopPropagation()">
+      <button class="logo-modal-close" onclick="closeLogoModal()" aria-label="Cerrar imagen">✕</button>
+      <img src="logo_unlpam.png" alt="Escudo Facultad de Ciencias Exactas y Naturales - UNLPam" />
+      <div class="logo-modal-caption">Facultad de Ciencias Exactas y Naturales • UNLPam</div>
+    </div>
+  </div>
+
+  <nav>
+    <button class="tab-btn active" onclick="openTab('presentacion', this)">1. Presentación</button>
+    <button class="tab-btn" onclick="openTab('juego', this)">2. Juego de Cartas</button>
+    <button class="tab-btn" onclick="openTab('reflexion', this)">3. Reflexión y Prevención</button>
+    <button class="tab-btn" onclick="openTab('fuentes', this)">4. Fuentes y Bibliografía</button>
+  </nav>
+
+  <main>
+    <!-- PESTAÑA 1: PRESENTACIÓN -->
+    <section id="presentacion" class="tab-content active">
+      <div class="card">
+        <span class="badge">Enfoque Interdisciplinario</span>
+        <h2>Fundamentación del Proyecto</h2>
+        <p>
+          Este simulador interactivo constituye una herramienta pedagógica diseñada para abordar problemáticas estructurales en la escuela secundaria argentina: violencias invisibilizadas, discriminación, mandatos de género y salud mental adolescente.
+        </p>
+        <p style="margin-top: 0.8rem;">
+          La propuesta articula el <strong>análisis estadístico y epidemiológico</strong> (aportado desde el campo de la Matemática a partir de datos de UNICEF, INADI, OPS/OMS y el Ministerio de Salud) con el <strong>diseño computacional de narrativas ramificadas</strong>, permitiendo que estudiantes y docentes experimenten las consecuencias reales de las decisiones institucionales y vinculares.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Ejes Teóricos del Dispositivo</h2>
+          <ul class="styled-list">
+            <li><strong>Normalidad y Alteridad (J. V. Marqués & E. Leach):</strong> Deconstrucción de lo "natural" frente a lo socialmente construido y categorización del "otro" (xenofobia y clasismo).</li>
+            <li><strong>Violencia Simbólica y Micromachismos (S. Chejter & L. Bonino):</strong> Identificación de prácticas de dominación sutiles: utilitarios, encubiertos, coercitivos y de crisis.</li>
+            <li><strong>Contrapedagogías de la Crueldad (R. Segato):</strong> La empatía y la responsabilidad afectiva frente a la insensibilidad social.</li>
+            <li><strong>Cambio de Paradigma (T. Kuhn):</strong> Transición del modelo tutelar-punitivo hacia el paradigma de Derechos Humanos.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Marco Normativo Aplicado</h2>
+          <ul class="styled-list">
+            <li><strong>Ley N° 26.150:</strong> Educación Sexual Integral (ESI).</li>
+            <li><strong>Ley N° 26.657:</strong> Ley Nacional de Salud Mental (prohibición de patologizar por origen o padecimiento transitorio).</li>
+            <li><strong>Ley N° 26.743:</strong> Ley de Identidad de Género.</li>
+            <li><strong>Ley N° 26.904:</strong> Incorporación del Grooming como delito en el Código Penal.</li>
+            <li><strong>Ley N° 27.130:</strong> Ley Nacional de Prevención del Suicidio (protocolos de posvención).</li>
+            <li><strong>Ley N° 27.499:</strong> Ley Micaela y Guías Provinciales de Orientación (La Pampa).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <h2>Mecánica del Simulador</h2>
+        <p>
+          Seleccioná uno de los <strong>3 perfiles adolescentes</strong> para conocer su historia de vida, su entorno familiar y sus intereses. Luego atravesarás <strong>4 conflictos escolares</strong> con <strong>3 cartas de acción</strong> que representan distintas respuestas posibles ante cada dilema.
+        </p>
+        <button class="btn-primary" onclick="document.querySelectorAll('.tab-btn')[1].click()">Comenzar a Jugar →</button>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: JUEGO DE CARTAS -->
+    <section id="juego" class="tab-content">
+      <!-- Pantalla 1: Selección de Personaje -->
+      <div id="character-select-screen">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <h2 style="border: none; margin: 0; padding: 0;">Seleccioná una Trayectoria Escolar</h2>
+            <button class="btn-secondary" onclick="resetProgress()" style="font-size: 0.8rem;">Reiniciar Progreso</button>
+          </div>
+          <p style="margin-top: 0.5rem;">Explorá la historia previa y los dilemas de cada estudiante. Elegí en cada escena lo que creés que haría el personaje o lo que consideres más conveniente.</p>
+          <div class="character-selector" id="char-cards-container"></div>
+
+          <!-- Balance Global de Estrategias (se muestra al jugar) -->
+          <div id="global-stats-panel" class="summary-panel" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Pantalla 2: Carta de Perfil (Contexto Biográfico previo) -->
+      <div id="profile-screen" style="display: none;">
+        <div class="card">
+          <div class="game-topbar">
+            <div>
+              <span class="badge" id="prof-context">Contexto</span>
+              <h2 id="prof-title" style="border: none; margin: 0; padding: 0;">Carta de Perfil</h2>
+            </div>
+            <button class="btn-secondary" onclick="returnToMenu()">← Volver al Menú</button>
+          </div>
+
+          <div class="profile-sheet">
+            <div class="profile-banner-wrap" id="prof-banner-wrap">
+              <img id="prof-image" class="profile-banner-img" src="" alt="Entorno cotidiano del personaje" />
+              <div class="profile-banner-caption" id="prof-image-caption"></div>
+            </div>
+
+            <h3 style="margin-top: 0; color: var(--primary);">Historia de Vida y Entorno Cotidiano</h3>
+            <p id="prof-story" style="margin-top: 0.6rem; font-size: 1rem;"></p>
+
+            <div class="profile-grid">
+              <div class="profile-item">
+                <strong>Grupo Familiar</strong>
+                <span id="prof-family"></span>
+              </div>
+              <div class="profile-item">
+                <strong>Intereses y Fortalezas</strong>
+                <span id="prof-interests"></span>
+              </div>
+              <div class="profile-item">
+                <strong>Eje de Vulnerabilidad</strong>
+                <span id="prof-vulnerability"></span>
+              </div>
+            </div>
+
+            <div style="text-align: right;">
+              <button class="btn-primary" onclick="beginConflicts()">Comenzar Conflictos de esta Trayectoria →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla 3: Juego Activo (Conflictos) -->
+      <div id="gameplay-screen" style="display: none;">
+        <div class="card">
+          <div class="game-topbar">
+            <div>
+              <span class="badge" id="game-char-context">Contexto</span>
+              <h2 id="game-char-title" style="border: none; margin: 0; padding: 0;">Personaje</h2>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+              <span id="game-progress" style="font-weight: 700; color: var(--primary); margin-right: 0.4rem;">Conflicto 1 de 4</span>
+              <button class="btn-secondary" onclick="showProfileAgain()">Ver Perfil</button>
+              <button class="btn-secondary" onclick="returnToMenu()">← Menú</button>
+            </div>
+          </div>
+
+          <div class="conflict-box">
+            <h3 id="conflict-title" style="margin-top: 0; color: var(--warning);">Título del Conflicto</h3>
+            <p id="conflict-desc"></p>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem;">
+            <h3 style="margin: 0;">¿Cómo responde ante esta situación?</h3>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">💡 Tocá o pasá el cursor sobre los términos subrayados</span>
+          </div>
+          <div class="options-grid" id="options-container"></div>
+
+          <div id="consequence-container" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: REFLEXIÓN Y PREVENCIÓN -->
+    <section id="reflexion" class="tab-content">
+      <div class="card">
+        <span class="badge">Aporte Estadístico • Evidencia Empírica</span>
+        <h2>Indicadores Clave en el Ámbito Escolar y Adolescente</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Variables cuantitativas relevadas por organismos oficiales (INADI, UNICEF Argentina, OPS/OMS y Defensoría del Pueblo) que fundamentan los conflictos y desenlaces del simulador:
+        </p>
+
+        <div class="stats-dashboard">
+          <div class="donut-container">
+            <strong style="font-size: 0.95rem; color: var(--text);">Población que sufrió discriminación (INADI)</strong>
+            <div class="donut-chart">
+              <div class="donut-hole">
+                <strong>72%</strong>
+                <span>Experimentó<br/>discriminación</span>
+              </div>
+            </div>
+            <div class="donut-legend">
+              <span><i class="legend-dot" style="background: var(--accent);"></i>Afectados (72%)</span>
+              <span><i class="legend-dot" style="background: var(--surface-light);"></i>No reporta (28%)</span>
+            </div>
+          </div>
+
+          <div class="bar-chart-box">
+            <strong style="display: block; font-size: 0.95rem; margin-bottom: 1rem;">Dimensiones Escolares, Digitales y Vinculares</strong>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>Adolescentes que recibieron mensajes perturbadores en línea (OPS/OMS)</span>
+                <strong style="color: var(--accent);">77%</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 77%; background: var(--accent);"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>Abordaje escolar como mejor solución ante discriminación (INADI)</span>
+                <strong style="color: var(--success);">47%</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 47%; background: var(--success);"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>Ámbito educativo como epicentro de discriminación (INADI)</span>
+                <strong style="color: var(--warning);">41%</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 41%; background: var(--warning);"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>Jóvenes que sufrieron menosprecio de opiniones en su noviazgo (UNICEF)</span>
+                <strong style="color: var(--purple);">40%</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 40%; background: var(--purple);"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>Adolescentes con ansiedad ante presiones y aislamiento (UNICEF)</span>
+                <strong style="color: var(--primary);">32%</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 32%; background: var(--primary);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge" style="background: var(--accent-soft); color: var(--accent);">Análisis Epidemiológico y Posvención</span>
+        <h2>La Masculinización del Riesgo Suicida</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-number" style="color: var(--accent);">90%</div>
+            <div class="kpi-desc">De los suicidios adolescentes ocurren entre los 15 y 19 años (UNICEF Monitor, 2026)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-number" style="color: var(--warning);">2,5x a 3x</div>
+            <div class="kpi-desc">Mayor tasa en varones respecto a mujeres, triplicándose en contextos socioeconómicos vulnerables</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-number" style="color: var(--primary);">2° Causa</div>
+            <div class="kpi-desc">De muerte en la franja de 10 a 19 años en Argentina (UNICEF / Ministerio de Salud)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-number" style="color: var(--purple);">5.209</div>
+            <div class="kpi-desc">Suicidios totales registrados en Argentina durante 2025 (DEIS / Ministerio de Salud)</div>
+          </div>
+        </div>
+
+        <p>
+          El desenlace de la historia de <strong>Lautaro</strong> responde a un fenómeno estructural documentado por el <em>Monitor de la Niñez y la Adolescencia</em> de UNICEF Argentina: si bien las ideaciones y tentativas presentan alta prevalencia en mujeres, <strong>el 90% de los suicidios adolescentes ocurre entre los 15 y 19 años y la tasa en varones es 2,5 veces superior</strong> (llegando a triplicarse en jóvenes varones con menor nivel educativo y socioeconómico).
+        </p>
+        <p style="margin-top: 0.8rem;">
+          Esta brecha no es biológica, sino sociocultural: los mandatos de la masculinidad hegemónica exigen invulnerabilidad y reprimen la expresión emocional, camuflando el sufrimiento detrás de la irritabilidad, el aislamiento, el fracaso escolar o los consumos problemáticos.
+        </p>
+
+        <div class="alert-banner">
+          <strong>Manifiesto Institucional de Prevención (Ley N° 27.130):</strong><br/>
+          El suicidio es prevenible. Hablar de manera responsable y empática no "da ideas", sino que alivia la tensión y habilita el pedido de ayuda. Escuchar sin juzgar, evitar frases invalidantes y activar redes institucionales salva vidas.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Líneas Gratuitas de Atención y Acompañamiento (24 hs)</h2>
+        <p>Si vos, un compañero, estudiante o familiar atraviesa una crisis emocional o situación de violencia, existen dispositivos públicos, gratuitos y confidenciales:</p>
+        <div class="helpline-grid">
+          <div class="helpline-card">
+            <div class="helpline-number">136 (La Pampa)</div>
+            <p>Atención, orientación y acompañamiento inmediato ante situaciones de crisis en la provincia de La Pampa.</p>
+          </div>
+          <div class="helpline-card">
+            <div class="helpline-number">132 (La Pampa)</div>
+            <p>Orientación y asistencia provincial ante consumos problemáticos de sustancias.</p>
+          </div>
+          <div class="helpline-card">
+            <div class="helpline-number">Línea 137</div>
+            <p>Programa Las Víctimas Contra Las Violencias (Ministerio de Justicia): atención 24 hs y WhatsApp (11) 3133-1000 por violencia sexual y Grooming.</p>
+          </div>
+          <div class="helpline-card">
+            <div class="helpline-number">0800-345-1435</div>
+            <p>Línea Nacional de Prevención del Suicidio (gratuita desde todo el territorio argentino).</p>
+          </div>
+          <div class="helpline-card">
+            <div class="helpline-number">0800-999-0091</div>
+            <p>Línea Nacional del Ministerio de Salud para Urgencias en Salud Mental (Hospital Bonaparte).</p>
+          </div>
+          <div class="helpline-card">
+            <div class="helpline-number">911 / Guardia</div>
+            <p>Ante riesgo cierto e inminente, comunicarse de inmediato o acudir al hospital general más cercano.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: FUENTES -->
+    <section id="fuentes" class="tab-content">
+      <div class="card">
+        <h2>Fuentes Estadísticas, Normativas y Bibliografía</h2>
+        <p style="margin-bottom: 1rem;">Referencias documentales y marcos legales que sustentan los escenarios, datos y consecuencias del dispositivo:</p>
+        <ol class="sources-list">
+          <li>Material de cátedra: <em>Debates Contemporáneos</em> (Marqués, Leach, Chejter, Bonino, Segato, Kuhn).</li>
+          <li>Ley Simple: Prevención del Suicidio (Ley N° 27.130) — <a href="https://www.argentina.gob.ar/justicia/derechofacil/leysimple/salud/prevencion-del-suicidio" target="_blank">argentina.gob.ar</a></li>
+          <li>Ley Nacional de Salud Mental N° 26.657 — <a href="https://www.comisionporlamemoria.org/archivos/cpm/normativa/saludmental/ley_nac_salud_mental_26657.pdf" target="_blank">comisionporlamemoria.org</a></li>
+          <li>Ley de Identidad de Género N° 26.743 y Ley N° 26.904 (Delito de Grooming en el Código Penal).</li>
+          <li>INADI: El 72% de la población sufrió un hecho de discriminación y Mapa Nacional de la Discriminación (situación socioeconómica como principal motivo) — <a href="https://www.unidiversidad.com.ar/el-inadi-informo-que-crecio-al-72-la-poblacion-que-sufrio-un-hecho-de-discriminacion" target="_blank">unidiversidad.com.ar</a></li>
+          <li>Discriminación en el ámbito educativo (41%) y xenofobia — <a href="https://www.pagina12.com.ar/871623-volvete-para-tu-pais-el-relato-de-la-discriminacion-y-los-da/" target="_blank">pagina12.com.ar</a></li>
+          <li>UNICEF Argentina: <em>Que te celen no es amor</em> (Encuesta de la Defensoría del Pueblo sobre violencia en noviazgos adolescentes) — <a href="https://www.unicef.org/argentina/historias/que-te-celen-no-es-amor" target="_blank">unicef.org/argentina</a></li>
+          <li>OPS / OMS Argentina: <em>Violencias y jóvenes en Argentina</em> (Violencia en la pareja y acoso en entornos digitales) — <a href="https://www.paho.org/es/noticias/12-8-2024-violencias-jovenes-argentina-datos-acciones-para-abordar-problematica-urgente" target="_blank">paho.org</a></li>
+          <li>Tipos y modalidades de violencia de género — <a href="https://www.argentina.gob.ar/derechoshumanos/proteccion/genero/tipos-de-violencia" target="_blank">argentina.gob.ar</a></li>
+          <li>Violencia simbólica y micromachismos — <a href="https://prevencionviolencia.org/violencia-simbolica-y-micromachismos/" target="_blank">prevencionviolencia.org</a></li>
+          <li>Bonino, Luis: <em>Los Micromachismos</em> — <a href="https://www.mpdl.org/sites/default/files/micromachismos.pdf" target="_blank">mpdl.org</a></li>
+          <li>Bonino, Luis: <em>Los micromachismos o microviolencias en la relación de pareja</em> — <a href="https://www.redalyc.org/pdf/167/16711589018.pdf" target="_blank">redalyc.org</a></li>
+          <li>Guía Provincial de Orientación para la Intervención en las Instituciones Educativas (La Pampa) — <a href="https://educacion.lapampa.edu.ar/establecimientos-educativos/guia-provincial-de-orientacion-para-la-intervencion-en-las-instituciones-educativas" target="_blank">educacion.lapampa.edu.ar</a></li>
+          <li>UNICEF Argentina: Los problemas de salud mental en la adolescencia — <a href="https://www.unicef.org/argentina/historias/la-juventud-sin-preocupaciones-los-problemas-de-salud-mental-en-la-adolescencia" target="_blank">unicef.org/argentina</a></li>
+          <li>Bullying y ciberbullying en Argentina (5° lugar mundial) — <a href="https://www.infobae.com/tendencias/2024/03/11/el-bullying-y-el-ciberbullying-estan-en-aumento-alertan-los-pediatras-como-abordar-esta-problematica/" target="_blank">infobae.com</a></li>
+          <li>Guía de sensibilización sobre convivencia digital — <a href="https://www.unicef.org/argentina/sites/unicef.org.argentina/files/2018-04/COM-Guia_ConvivenciaDigital_ABRIL2017.pdf" target="_blank">unicef.org/argentina</a></li>
+          <li>Resolución CFE Nº 217/14 y Convivencia Escolar en La Pampa — <a href="https://educacion.lapampa.edu.ar/establecimientos-educativos/convivencia-escolar" target="_blank">educacion.lapampa.edu.ar</a></li>
+          <li>Declaración de emergencia en salud mental y consumos problemáticos en La Pampa — <a href="https://www.eldiariodelapampa.com.ar/la-pampa/75722/la-pampa-declaro-la-emergencia-en-salud-mental-y-consumos-problematicos" target="_blank">eldiariodelapampa.com.ar</a></li>
+          <li>UNICEF Argentina: #ElGroomingEsUnDelito — <a href="https://www.unicef.org/argentina/el-grooming-es-un-delito" target="_blank">unicef.org/argentina</a></li>
+          <li>Ministerio de Justicia de la Nación: Línea 137 y prevención del Grooming — <a href="https://www.argentina.gob.ar/justicia/convosenlaweb/situaciones/grooming" target="_blank">argentina.gob.ar</a></li>
+          <li>UNICEF Argentina: <em>Suicidio adolescente en Argentina</em> (Monitor de la Niñez y la Adolescencia, 2026) — <a href="https://www.unicef.org/argentina/informes/suicidio-adolescente-en-argentina" target="_blank">unicef.org/argentina</a></li>
+          <li>UNICEF / Ministerio de Salud: <em>El suicidio en la adolescencia. Situación en la Argentina</em> — <a href="https://www.unicef.org/argentina/media/1536/file/suicidio.pdf" target="_blank">unicef.org/argentina</a></li>
+          <li>UNICEF: Monitor de Suicidio Adolescente (Masculinización del riesgo) — <a href="https://www.unicef.org/argentina/media/29121/file/Monitor%202%20-%20Suicidio.pdf.pdf" target="_blank">unicef.org/argentina</a></li>
+          <li>El acompañamiento en la escuela ante situaciones de suicidio — <a href="https://www.mec.gob.ar/descargas/Bibliograf%C3%ADa/DISEPA/El%20acompa%C3%B1amiento%20en%20la%20escuela%20ante%20situaciones%20de%20suicidio%2C%20intentos%20de%20suicidio%2C%20autolesiones%20y%20fallecimientos.pdf" target="_blank">mec.gob.ar</a></li>
+          <li>Reglamentación de la Ley de Prevención del Suicidio en La Pampa (Líneas 136 y 132) — <a href="https://www.eldiariodelapampa.com.ar/la-pampa/72235/la-pampa-reglamento-la-ley-de-prevencion-del-suicidio-" target="_blank">eldiariodelapampa.com.ar</a></li>
+          <li>Dispositivo 0800 Salud Mental — Hospital Nacional Bonaparte — <a href="https://www.argentina.gob.ar/salud/hospitalbonaparte/hospital-en-red/dispositivo-0800" target="_blank">argentina.gob.ar</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Proyecto Lúdico-Pedagógico • Debates Contemporáneos • Facultad de Ciencias Exactas y Naturales (UNLPam) • Santa Rosa, La Pampa
+  </footer>
+
+  <script>
+    function openLogoModal() {
+      document.getElementById('logo-modal').classList.add('open');
+    }
+
+    function closeLogoModal() {
+      document.getElementById('logo-modal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLogoModal();
+      }
+    });
+
+    const glossary = {
+      "violencia simbólica": {
+        title: "Violencia Simbólica (S. Chejter / Bourdieu)",
+        desc: "Forma de dominación sutil e invisible que naturaliza desigualdades, estereotipos y relaciones de subordinación mediante mensajes, burlas o mandatos cotidianos."
+      },
+      "micromachismo encubierto": {
+        title: "Micromachismo Encubierto (Luis Bonino)",
+        desc: "Maniobras sutiles de control y paternalismo que infantilizan o subestiman la autonomía de la mujer bajo una aparente intención de cuidado o protección."
+      },
+      "micromachismo coercitivo": {
+        title: "Micromachismo Coercitivo (Luis Bonino)",
+        desc: "Uso de la presión psicológica, los celos o el control (redes, ropa, amistades) para restringir la libertad y la capacidad de decisión de la pareja."
+      },
+      "micromachismos de crisis": {
+        title: "Micromachismos de Crisis (Luis Bonino)",
+        desc: "Estrategias de manipulación (como el silencio punitivo o 'ley del hielo' y la victimización) que aparecen cuando la mujer cuestiona el control."
+      },
+      "enferruñamiento": {
+        title: "Enferruñamiento (Luis Bonino)",
+        desc: "Reacción defensiva de enojo silencioso o descalificación cuando una figura de poder ve cuestionada su autoridad."
+      },
+      "pedagogía de la crueldad": {
+        title: "Pedagogía de la Crueldad (Rita Segato)",
+        desc: "Procesos culturales y sociales que entrenan a las personas —especialmente a los varones— para naturalizar el sufrimiento ajeno y reprimir la empatía."
+      },
+      "Grooming": {
+        title: "Grooming (Ley N° 26.904)",
+        desc: "Delito penal en Argentina: acoso sexual virtual realizado por un adulto hacia un niño, niña o adolescente mediante perfiles falsos y manipulación emocional."
+      },
+      "anhedonia": {
+        title: "Anhedonia (Indicador Clínico)",
+        desc: "Incapacidad para experimentar interés, entusiasmo o placer en actividades que antes resultaban gratificantes; señal clave de alerta en salud mental."
+      }
+    };
+
+    function formatGlossaryTerms(text) {
+      let formatted = text;
+      Object.keys(glossary).forEach(term => {
+        const entry = glossary[term];
+        const regex = new RegExp(`(${term})`, 'gi');
+        formatted = formatted.replace(
+          regex,
+          `<span class="glossary-term" tabindex="0" onclick="toggleTooltipMobile(event, this)">$1<span class="tooltip-card"><strong>${entry.title}</strong>${entry.desc}</span></span>`
+        );
+      });
+      return formatted;
+    }
+
+    function toggleTooltipMobile(event, el) {
+      event.stopPropagation();
+      const wasActive = el.classList.contains('active-tip');
+      document.querySelectorAll('.glossary-term.active-tip').forEach(t => t.classList.remove('active-tip'));
+      if (!wasActive) {
+        el.classList.add('active-tip');
+      }
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.glossary-term.active-tip').forEach(t => t.classList.remove('active-tip'));
+    });
+
+    const characters = [
+      {
+        id: "fatima",
+        name: "Fátima (16 años)",
+        context: "Escuela Pública • Santa Rosa, La Pampa",
+        image: "fatima.jpeg",
+        imageCaption: "Entorno barrial y vivienda familiar de Fátima, con la bandera paraguaya como marca de identidad y pertenencia.",
+        shortDesc: "Adolescente migrante nacida en Paraguay. Atraviesa discriminación xenófoba, desigualdad socioeconómica y paternalismo institucional.",
+        extendedStory: "Fátima nació en Encarnación, Paraguay, y hace ocho meses se mudó junto a su madre a un barrio de la zona norte de Santa Rosa buscando estabilidad laboral tras el cierre del taller textil donde trabajaba su mamá. En su país era abanderada y disfrutaba mucho de escribir cuentos cortos y escuchar música folklórica en guaraní. Al ingresar a 4° año de una escuela secundaria pública pampeana, notó rápidamente que su tonada al hablar y su origen nacional la convertían en blanco de miradas y prejuicios.",
+        family: "Vive únicamente con su madre, Carmen (41 años), quien realiza trabajos informales de limpieza por hora y costura a domicilio.",
+        interests: "Lectura de literatura latinoamericana, escritura creativa y compartir tereré con su mamá los fines de semana.",
+        vulnerability: "Interseccionalidad entre xenofobia escolar, precariedad económica y paternalismo institucional (alteridad según E. Leach).",
+        debateQuestions: [
+          "¿De qué manera la escuela reproduce la 'construcción de la otredad' (Leach) cuando naturaliza burlas sobre el acento o simplifica contenidos por el origen nacional?",
+          "¿Qué diferencia existe entre una respuesta punitiva individual y una intervención institucional basada en la ESI y la Ley de Salud Mental?"
+        ],
+        hasCriticalEnding: false,
+        conflicts: [
+          {
+            title: "Conflicto 1: La barrera del lenguaje y la xenofobia",
+            desc: "Durante una clase de Lengua y Literatura, la profesora pide leer en voz alta un fragmento de un cuento latinoamericano. Fátima, a quien le apasiona la lectura, levanta la mano con entusiasmo. Apenas pronuncia las primeras oraciones con su acento guaraní, un grupo del fondo comienza a imitar su tonada entre carcajadas y a murmurar insultos xenófobos: 'Andá a leer a tu país, acá no se te entiende nada'. La docente interrumpe pidiendo silencio de manera general, sin detenerse en la agresión, mientras todo el curso observa en tensión.",
+            options: [
+              {
+                category: "evasion",
+                title: "Adaptar su forma de hablar",
+                text: "Baja la mirada, deja de leer y decide empezar a imitar el acento local para evitar nuevas burlas en el aula.",
+                consequence: "Al forzar un modo de hablar ajeno para encajar, Fátima va apagando su propia voz en clase. Esta asimilación forzada cristaliza la violencia simbólica: el INADI reporta que el ámbito educativo es el espacio de mayor discriminación (41% de las menciones), provocando una pérdida paulatina de su identidad cultural."
+              },
+              {
+                category: "redes",
+                title: "Hablar a solas con la profesora",
+                text: "Espera a que suene el timbre y se acerca al escritorio de la docente para contarle cómo la afectan estas burlas.",
+                consequence: "La docente escucha su planteo y en la clase siguiente organiza una actividad sobre diversidad lingüística y cultural. Según el INADI, el 47% de la población considera que abordar el tema en las escuelas es la vía más efectiva contra la discriminación. Fátima recupera la confianza para participar."
+              },
+              {
+                category: "confrontacion",
+                title: "Frenar la burla en el momento",
+                text: "Se da vuelta indignada, les responde a los gritos que se callen y empuja el banco de uno de los agresores.",
+                consequence: "El aula se convierte en un griterío y, al entrar la preceptora, solo ve la reacción física de Fátima. Termina recibiendo una sanción disciplinaria mientras las burlas previas quedan sin registrar, profundizando su sensación de injusticia y aislamiento."
+              }
+            ]
+          },
+          {
+            title: "Conflicto 2: Exclusión en el trabajo colaborativo",
+            desc: "Para el proyecto integrador del trimestre, los estudiantes deben armar equipos de cuatro personas. Nadie invita a Fátima y queda última en el aula. El profesor decide asignarla por sorteo a un grupo ya conformado. Desde el primer día, sus integrantes crean un chat paralelo sin ella, no le responden cuando pide bibliografía y, la noche previa a la entrega, la eliminan de los permisos de edición del documento compartido en Google Drive, dejándola fuera de la carátula.",
+            options: [
+              {
+                category: "redes",
+                title: "Pedir intervención en orientación",
+                text: "Acude al equipo de apoyo escolar con el historial del documento compartido para pedir que medien con el grupo.",
+                consequence: "Con el registro del historial de versiones, el equipo de orientación convoca al grupo y aplica las resoluciones provinciales del Ministerio de Educación de La Pampa sobre convivencia escolar. Se reincorpora su trabajo y se abre una instancia de diálogo en el curso."
+              },
+              {
+                category: "evasion",
+                title: "Hacer el trabajo completo por su cuenta",
+                text: "Para no depender de nadie ni generar problemas, pasa la noche despierta redactando todo el proyecto sola.",
+                consequence: "Aunque logra entregar el trabajo a tiempo, el desgaste físico y mental es enorme. UNICEF advierte que el aislamiento y la falta de pertenencia al grupo de pares son factores críticos en la salud mental adolescente (el 32% manifiesta ansiedad ante estas presiones)."
+              },
+              {
+                category: "confrontacion",
+                title: "Exponerlos en el grupo del curso",
+                text: "Manda capturas de pantalla al WhatsApp general de 4° año acusando a sus compañeros de discriminarla.",
+                consequence: "Lejos de recibir apoyo, sus compañeros recortan los mensajes fuera de contexto y arman stickers burlándose de ella. El conflicto escala al plano digital: Argentina ocupa el 5° lugar mundial en ciberbullying, con más de 50.000 reportes anuales."
+              }
+            ]
+          },
+          {
+            title: "Conflicto 3: Paternalismo Institucional",
+            desc: "Tras conocerse los episodios de exclusión, un directivo cita a Fátima a su oficina. Lejos de escuchar su perspectiva, adopta un tono condescendiente: la trata en diminutivo ('nenita', 'pobrecita'), le entrega fotocopias de nivel primario asumiendo que tiene déficit de comprensión por su origen paraguayo y le sugiere cambiar de orientación escolar sin consultarle ni revisar su boletín de abanderada.",
+            options: [
+              {
+                category: "evasion",
+                title: "Aceptar la sugerencia sin discutir",
+                text: "Agradece el gesto para no contradecir a una autoridad y acepta realizar las tareas simplificadas que le dieron.",
+                consequence: "Al aceptar tareas de primaria, Fátima deja de recibir los contenidos reales de su año. Luis Bonino define el paternalismo como un micromachismo encubierto que aniña a la persona para anular su autonomía, haciendo que internalice la inferioridad que la institución le proyecta."
+              },
+              {
+                category: "confrontacion",
+                title: "Cuestionar el trato en la oficina",
+                text: "Le responde molesta que no necesita fotocopias de primaria y que su nacionalidad no la hace menos capaz.",
+                consequence: "El directivo se siente desafiado en su autoridad y reacciona con enferruñamiento, tildándola de soberbia y cerrando el diálogo. Fátima sale de la oficina sin soluciones y con una advertencia."
+              },
+              {
+                category: "redes",
+                title: "Consultar con asociaciones de migrantes",
+                text: "Le cuenta lo sucedido a su madre y juntas consultan en una organización local sobre sus derechos educativos.",
+                consequence: "Con asesoramiento legal y su libreta de calificaciones anterior, presentan una nota formal en la escuela. Fátima se empodera mediante el Art. 7 de la Ley de Salud Mental (N° 26.657), que prohíbe subestimar o patologizar por origen nacional o cultural."
+              }
+            ]
+          },
+          {
+            title: "Conflicto 4: Deserción por crisis económica",
+            desc: "A mitad de año, la familia donde Carmen (la madre de Fátima) trabajaba como empleada doméstica se muda de provincia y pierde su principal ingreso fijo. Con el alquiler atrasado y sin red familiar en Santa Rosa, Fátima comienza a acompañarla a limpiar oficinas y casas particulares hasta altas horas de la noche. Empieza a faltar tres veces por semana y se queda dormida en el banco los días que logra asistir.",
+            options: [
+              {
+                category: "confrontacion",
+                title: "Sostener ambos ritmos a toda costa",
+                text: "Intenta cumplir con el trabajo nocturno y asistir igual a clases durmiendo apenas tres horas por día.",
+                consequence: "A las dos semanas de sostener ese ritmo sin descanso, Fátima sufre un cuadro de agotamiento extremo y descompensación en plena jornada escolar. El caso deja en evidencia la fragilidad de las adolescencias migrantes cuando faltan redes estatales de sostén."
+              },
+              {
+                category: "redes",
+                title: "Plantear la situación en la escuela",
+                text: "Junto a su madre explican la urgencia laboral a la preceptora para averiguar por becas o ayudas estatales.",
+                consequence: "La escuela articula con los programas provinciales de Desarrollo Social y acompañamiento educativo. En el marco de la emergencia en salud mental y consumos problemáticos declarada en La Pampa, Fátima accede a una beca de retención escolar y puede seguir cursando."
+              },
+              {
+                category: "evasion",
+                title: "Priorizar el trabajo y dejar de ir",
+                text: "Decide dejar de asistir a clases para dedicarse de lleno a ayudar a su mamá con el pago del alquiler.",
+                consequence: "Pasan las semanas y nadie de la escuela se comunica para preguntar por ella. Según el Mapa Nacional de la Discriminación (INADI), 1 de cada 3 personas discriminadas señala su situación económica como motivo principal; al naturalizar su ausencia, la institución reproduce la exclusión."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "martina",
+        name: "Martina (17 años)",
+        context: "Colegio Privado • Santa Rosa, La Pampa",
+        image: "martina.jpeg",
+        imageCaption: "Colegio privado céntrico al que asiste Martina: entorno de alto nivel socioeconómico y exigencia estética y académica.",
+        shortDesc: "Asiste a un colegio céntrico de alto nivel socioeconómico. Deconstruye el mito de que el privilegio económico inmuniza contra la violencia de género.",
+        extendedStory: "Martina cursa el último año en un reconocido colegio privado del centro de Santa Rosa. Desde afuera, su vida parece resuelta: tiene acceso a bienes materiales, clases particulares y viajes. Sin embargo, detrás de esa imagen de éxito constante, Martina carga con una fuerte autoexigencia familiar y la necesidad de encajar en los estándares estéticos de las redes sociales, donde busca aprobación para compensar la falta de diálogo emocional en su casa.",
+        family: "Hija única de padres profesionales con alta carga horaria (un contador y una abogada), con vínculos afectivos distantes y centrados en el rendimiento.",
+        interests: "Fotografía estética, danza contemporánea, redes sociales (Instagram/TikTok) y proyecta estudiar Diseño en otra provincia.",
+        vulnerability: "Violencia simbólica, micromachismos en el noviazgo, exposición al Grooming y trastornos de ansiedad ocultos tras el privilegio económico.",
+        debateQuestions: [
+          "¿Por qué los micromachismos coercitivos (control de contraseñas, vestimenta o amistades) suelen confundirse con muestras de afecto en los noviazgos adolescentes?",
+          "¿Cómo opera la 'revictimización' en entornos digitales cuando una adolescente sufre Grooming o difusión no consentida de imágenes?"
+        ],
+        hasCriticalEnding: false,
+        conflicts: [
+          {
+            title: "Conflicto 1: Violencia en el noviazgo",
+            desc: "Martina inicia un noviazgo con Tomás, un compañero de un año superior muy popular en el colegio. Al principio se muestra atento y protector, pero al mes empieza a revisarle el celular en los recreos y a exigirle las contraseñas de Instagram bajo el argumento de que 'si no hay nada que ocultar, no hay secretos'. Le cuestiona cómo se viste para ir a bailar y le pide que deje de juntarse con sus mejores amigas porque 'le llenan la cabeza'.",
+            options: [
+              {
+                category: "redes",
+                title: "Llevar la duda al taller de ESI",
+                text: "Aprovecha un espacio grupal de Educación Sexual Integral sobre vínculos para plantear estas actitudes sin dar nombres.",
+                consequence: "Al escuchar a sus compañeras y a la docente analizar las señales de alerta, Martina comprende que los celos y el control no son amor. Según la encuesta de la Defensoría del Pueblo citada por UNICEF Argentina (sobre 10.990 jóvenes), el 33% sufrió críticas sobre su apariencia o vestimenta y 4 de cada 10 sufrió menosprecio de sus opiniones (en el 90% de los casos, víctimas mujeres). Gracias a la ESI, logra poner fin a la relación."
+              },
+              {
+                category: "evasion",
+                title: "Ceder para evitar discusiones",
+                text: "Le pasa las claves de sus redes y deja de salir con sus amigas pensando que así la relación va a estar tranquila.",
+                consequence: "Lejos de calmarse, las exigencias aumentan: Tomás empieza a controlar sus horarios y a aislarla de su entorno. Se instaura un micromachismo coercitivo que restringe progresivamente su libertad. OPS/OMS advierte que casi 1 de cada 4 adolescentes de 15 a 19 años sufrió violencia emocional, física o sexual en su pareja."
+              },
+              {
+                category: "confrontacion",
+                title: "Discutir cara a cara en el pasillo",
+                text: "Se niega a darle su teléfono y tienen una fuerte discusión verbal frente a otros compañeros en el recreo.",
+                consequence: "Tras la discusión, Tomás aplica la 'ley del hielo' (distanciamiento manipulativo) y la culpabiliza frente al grupo de amigos por 'hacer escándalo'. Estos micromachismos de crisis desgastan emocionalmente a Martina y afectan su concentración en clase."
+              }
+            ]
+          },
+          {
+            title: "Conflicto 2: La trampa del Grooming",
+            desc: "Con el deseo de estudiar Diseño y armar su portfolio artístico, Martina acepta en Instagram la solicitud de una cuenta verificada de un supuesto 'fotógrafo de moda' joven que dice trabajar con marcas nacionales. Tras elogiar sus fotos durante semanas y ganarse su confianza, le ofrece una campaña paga pero le pide primero enviar imágenes íntimas 'para evaluar su perfil corporal'. Cuando Martina duda, el sujeto cambia de tono y la amenaza con difundir capturas editadas en las cuentas de su colegio.",
+            options: [
+              {
+                category: "confrontacion",
+                title: "Bloquearlo y borrar todo",
+                text: "Cierra el chat, bloquea el usuario y decide no contarle a nadie por vergüenza y miedo a que la reten.",
+                consequence: "Al no guardar evidencia ni pedir ayuda, el acosador cumple su amenaza creando perfiles falsos que etiquetan a sus compañeros de curso. OPS/OMS señala que el 77% de los adolescentes en Argentina experimentó mensajes perturbadores en línea, y el silencio por miedo al estigma facilita la impunidad de estas redes."
+              },
+              {
+                category: "evasion",
+                title: "Ceder ante la amenaza",
+                text: "Asustada por la posibilidad de que escrachen su nombre en el colegio, envía lo que le pide esperando que frene.",
+                consequence: "Una vez que obtiene las imágenes, el agresor exige más material bajo nuevas amenazas. Martina queda atrapada en una red de Grooming y sextorsión (delito penal por Ley N° 26.904 en Argentina), sufriendo un cuadro agudo de angustia e insomnio."
+              },
+              {
+                category: "redes",
+                title: "Guardar capturas y avisar en casa",
+                text: "A pesar del miedo, hace capturas de las amenazas y habla esa misma noche con sus padres para denunciarlo.",
+                consequence: "Con las pruebas preservadas, sus padres se comunican con la Línea Nacional 137 (Programa Las Víctimas Contra Las Violencias) y radican la denuncia en la fiscalía especializada. Martina recibe contención psicológica inmediata y se activan los protocolos de resguardo digital."
+              }
+            ]
+          },
+          {
+            title: "Conflicto 3: Presión estética y ansiedad",
+            desc: "En el último trimestre, la exigencia por mantener el promedio alto para ingresar a la universidad se suma a los comentarios constantes sobre el cuerpo dentro de su grupo social. Martina siente una presión asfixiante por sostener una figura extremadamente delgada. Empieza a saltearse el desayuno y el almuerzo, registra obsesivamente cada caloría en una aplicación y sufre taquicardia, falta de aire y temblores antes de cada evaluación escrita.",
+            options: [
+              {
+                category: "evasion",
+                title: "Manejar los síntomas en silencio",
+                text: "Sigue cuidando estrictamente las calorías y toma un ansiolítico del botiquín de su casa antes de rendir.",
+                consequence: "La restricción alimentaria y la automedicación agravan el cuadro: Martina desarrolla un Trastorno de la Conducta Alimentaria (TCA) y dependencia a los fármacos. La OMS y UNICEF señalan que el 50% de los trastornos mentales inician en la adolescencia sin ser detectados."
+              },
+              {
+                category: "confrontacion",
+                title: "Hacer un esfuerzo e ir a rendir igual",
+                text: "Aunque se siente mareada y con mucho sueño por maldormir y no comer bien, prioriza los exámenes y va igual a rendir.",
+                consequence: "El hecho de no comer ni dormir bien durante días lleva a que se descompense en medio del aula frente a todo el curso. Lejos de revisar la sobrecarga académica, el colegio sugiere 'tomar una licencia en su casa', vulnerando el Art. 7 de la Ley 26.657."
+              },
+              {
+                category: "redes",
+                title: "Pedir ayuda profesional en casa",
+                text: "Reconoce que no puede sola con la angustia y les pide a sus padres empezar terapia con especialistas.",
+                consequence: "Sus padres comprenden la gravedad de lo que atraviesa y acuden a un equipo interdisciplinario de salud mental y nutrición. Con acompañamiento profesional, Martina empieza a desarmar las exigencias corporales y académicas que la enfermaban."
+              }
+            ]
+          },
+          {
+            title: "Conflicto 4: Revictimización grupal",
+            desc: "Tras filtrarse el incidente del acoso digital en los grupos de WhatsApp del colegio privado, la reacción del entorno se vuelve contra ella. Varios compañeros y hasta algunos padres en el grupo de familias instalan el rumor de que Martina 'se lo buscó por subir fotos provocativas y querer llamar la atención'. En los recreos, sus antiguas amigas se apartan y murmuran a sus espaldas.",
+            options: [
+              {
+                category: "redes",
+                title: "Solicitar intervención institucional",
+                text: "Su familia exige que los directivos apliquen el protocolo escolar de convivencia y trabajen el tema en el curso.",
+                consequence: "La escuela convoca a jornadas de ESI con estudiantes y talleres con familias. A través de los protocolos provinciales, se desarma el prejuicio machista y queda claro que ningún adolescente es responsable de la violencia sufrida en redes."
+              },
+              {
+                category: "evasion",
+                title: "Aislarse hasta terminar las clases",
+                text: "Cierra sus redes sociales, deja de juntarse en los recreos y pasa las tardes encerrada en su habitación.",
+                consequence: "El silencio institucional permite que se consolide la culpabilización de la víctima. Al quedarse sin red de pares en el último año, Martina cae en un cuadro de aislamiento y tristeza profunda."
+              },
+              {
+                category: "confrontacion",
+                title: "Enfrentar los rumores en el patio",
+                text: "Cansada de las murmuraciones a sus espaldas, encara a sus excompañeras a los gritos y se retira del colegio.",
+                consequence: "El equipo directivo sanciona a Martina por abandonar el establecimiento y por su reacción verbal, sin investigar el hostigamiento previo. La respuesta punitiva la deja completamente sola frente a la hostilidad del grupo."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "lautaro",
+        name: "Lautaro (15 años)",
+        context: "Escuela Periférica • Contexto de Vulnerabilidad",
+        image: "lautaro.jpeg",
+        imageCaption: "Barrio periférico de Lautaro: contexto de vulnerabilidad estructural, precariedad habitacional y escasa presencia institucional.",
+        shortDesc: "Explora el impacto de los mandatos de la masculinidad hegemónica, la pedagogía de la crueldad y el silencio emocional en varones.",
+        extendedStory: "Lautaro vive en un barrio periférico y asiste a una escuela secundaria con escasos recursos edilicios y alta rotación docente. Hasta hace poco, su mayor refugio era el club de fútbol del barrio, donde jugaba de mediocampista y cuidaba como un tesoro una camiseta firmada por el plantel. Sin embargo, el agravamiento de la situación económica en su hogar y la presión del entorno callejero lo empujan a tener que mostrarse siempre duro, callando cualquier angustia bajo la regla no escrita de que 'los varones se la aguantan solos'.",
+        family: "Vive con su padre (trabajador de la construcción con empleos intermitentes), su abuela y dos hermanos menores a quienes suele cuidar.",
+        interests: "El fútbol de barrio, arreglar bicicletas viejas con su abuelo y escuchar música urbana con sus amigos de la esquina.",
+        vulnerability: "Mandatos de masculinidad hegemónica, pedagogía de la crueldad (Segato), estigmatización y ausencia de redes estatales de salud mental.",
+        debateQuestions: [
+          "¿Por qué las señales de alarma de Lautaro (regalar su camiseta, dormir en clase, irritabilidad) suelen ser leídas como 'indisciplina' o 'pereza' en lugar de síntomas de sufrimiento psíquico?",
+          "¿Qué responsabilidad tienen las políticas públicas y las instituciones educativas para revertir la 'masculinización del riesgo suicida'?"
+        ],
+        hasCriticalEnding: true,
+        conflicts: [
+          {
+            title: "Conflicto 1: El mandato de la violencia física",
+            desc: "Durante la hora libre en el patio trasero de la escuela, un grupo de alumnos repetidores de cursos superiores rodea a Lautaro y a otro chico de su año. Entre empujones e insultos homofóbicos, lo desafían frente a todos: 'Si no te plantás ahora y le pegás, sos un cagón y no pisás más el barrio'. El clima se vuelve denso y todos sacan sus celulares para filmar la pelea.",
+            options: [
+              {
+                category: "evasion",
+                title: "Negarse a levantar las manos",
+                text: "Se queda quieto y se niega a pelear frente a los celulares que están filmando el círculo.",
+                consequence: "Al negarse a pelear, los mayores lo golpean mientras filman y suben el video a los estados del barrio. Queda marcado como blanco de burlas homofóbicas constantes, cargando una humillación que oculta en su casa."
+              },
+              {
+                category: "redes",
+                title: "Salir corriendo hacia preceptoría",
+                text: "Aprovecha un descuido para escapar del patio y avisarle al preceptor lo que está pasando afuera.",
+                consequence: "El preceptor, desbordado y sin formación en protocolos de convivencia, minimiza el episodio diciendo que 'son cosas de varones que se arreglan en el patio'. La falta de escucha adulta lo deja desprotegido."
+              },
+              {
+                category: "confrontacion",
+                title: "Plantarse para hacerse respetar",
+                text: "Acepta el desafío frente al grupo para demostrar que no tiene miedo y defender su lugar en el barrio.",
+                consequence: "La pelea escala rápido y termina lesionando gravemente al otro estudiante. La escuela aplica el reglamento disciplinario y lo suspende, reforzando la idea de que la violencia es la única vía para validar su masculinidad (pedagogía de la crueldad)."
+              }
+            ]
+          },
+          {
+            title: "Conflicto 2: Consumos problemáticos y escape",
+            desc: "Con su padre sin trabajo estable y discusiones diarias en su casa por falta de dinero, Lautaro pasa cada vez más horas en la esquina con su único grupo de amigos del barrio. Para tapar la angustia y el cansancio, los pibes empiezan a consumir alcohol y pastillas de manera habitual. Una noche le insisten en que tome con ellos para 'olvidarse de los quilombos un rato y no quedar afuera del grupo'.",
+            options: [
+              {
+                category: "confrontacion",
+                title: "Intentar convencerlos de que paren",
+                text: "No toma y trata todos los días de hablar con sus amigos para que dejen de consumir en la esquina.",
+                consequence: "Frente a un problema social complejo, sus esfuerzos individuales no alcanzan y sus amigos se distancian. Lautaro queda agotado emocionalmente y con una profunda sensación de impotencia."
+              },
+              {
+                category: "evasion",
+                title: "Aceptar para no quedarse solo",
+                text: "Toma con ellos buscando despejarse de los problemas de su casa y mantener su grupo de amigos.",
+                consequence: "El consumo se vuelve frecuente y deteriora rápidamente su estado anímico y su descanso. Aunque la Ley 26.657 exige abordar los consumos desde los derechos humanos, en el barrio predomina la estigmatización."
+              },
+              {
+                category: "evasion",
+                title: "Alejarse de todos en el barrio",
+                text: "Para evitar la tentación corta relación con la barra y se queda encerrado en su casa sin salir.",
+                consequence: "Al cortar el único lazo social que tenía fuera de su casa, Lautaro cae en el aislamiento y la anhedonia, signos clínicos de depresión adolescente señalados por UNICEF."
+              }
+            ]
+          },
+          {
+            title: "Conflicto 3: El silencio emocional (Crisis encubierta)",
+            desc: "En las semanas siguientes, Lautaro deja de ir a entrenar al club de fútbol del barrio y le regala a su hermano menor su bien más preciado: la camiseta firmada que guardaba desde chico, diciéndole 'ya no la voy a necesitar'. En la escuela entrega las hojas en blanco, baja abruptamente sus notas y pasa las mañanas con la cabeza apoyada sobre el pupitre. Cuando le preguntan qué tiene, responde cortante que 'está todo bien'.",
+            options: [
+              {
+                category: "evasion",
+                title: "Callar frente a los reclamos en casa",
+                text: "Cuando su padre le recrimina que está flojo y le pide que salga a buscar changas, baja la cabeza en silencio.",
+                consequence: "El mandato de que 'los varones aguantan sin quejarse' bloquea cualquier posibilidad de pedir ayuda. Lautaro internaliza que su malestar es una debilidad y se cierra por completo."
+              },
+              {
+                category: "confrontacion",
+                title: "Cortar la charla con su compañero",
+                text: "Cuando su compañero de banco le pregunta qué le pasa en su casa, le responde de mal modo que no se meta.",
+                consequence: "La depresión en varones adolescentes suele expresarse mediante irritabilidad y enojo defensivo en lugar de llanto. Su reacción aleja al único compañero que había notado las señales de alarma."
+              },
+              {
+                category: "confrontacion",
+                title: "Seguir apoyado en el banco en clase",
+                text: "Sin fuerzas para explicar lo que siente, permanece en silencio con la cabeza baja durante toda la jornada.",
+                consequence: "Los docentes interpretan su actitud como pereza o indisciplina y le aplican amonestaciones. Se pasan por alto indicadores epidemiológicos críticos del Ministerio de Salud, como el abandono de actividades y regalar pertenencias queridas."
+              }
+            ]
+          },
+          {
+            title: "Conflicto 4: Ausencia de intervención institucional",
+            desc: "Lautaro deja de asistir por completo a la escuela durante diez días seguidos. En la institución, el equipo de orientación está desbordado atendiendo múltiples emergencias con un solo profesional para tres turnos, lo que demora la activación del protocolo de seguimiento territorial y ausentismo prolongado.",
+            options: [
+              {
+                category: "redes",
+                title: "Enviar un mensaje por WhatsApp",
+                text: "Un auxiliar le manda un mensaje automático con un número de asistencia telefónica, sin llamarlo.",
+                consequence: "El mensaje queda clavado en visto sin respuesta. Ante una crisis aguda, la derivación burocrática y sin contacto humano cercano resulta insuficiente para sostener al estudiante."
+              },
+              {
+                category: "redes",
+                title: "Pedir visita de trabajador social",
+                text: "Se eleva una nota solicitando seguimiento domiciliario para verificar su situación familiar.",
+                consequence: "Por la sobrecarga de casos y la falta de recursos territoriales, el expediente queda en lista de espera durante semanas. La red institucional llega demasiado tarde."
+              },
+              {
+                category: "evasion",
+                title: "Registrar el ausentismo en el libro",
+                text: "Se computan las inasistencias como un caso más de deserción habitual del barrio sin realizar llamados.",
+                consequence: "Sin el seguimiento de la escuela, el club del barrio ni el sistema de salud, Lautaro queda completamente desconectado de toda red adulta de contención."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let currentChar = null;
+    let currentConflictIndex = 0;
+    let completedChars = JSON.parse(localStorage.getItem('debates_completed_chars')) || {};
+    let decisionStats = JSON.parse(localStorage.getItem('debates_decision_stats')) || {
+      evasion: 0,
+      confrontacion: 0,
+      redes: 0
+    };
+
+    function openTab(tabId, btnElement) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btnElement) btnElement.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetProgress() {
+      completedChars = {};
+      decisionStats = { evasion: 0, confrontacion: 0, redes: 0 };
+      localStorage.removeItem('debates_completed_chars');
+      localStorage.removeItem('debates_decision_stats');
+      renderCharacterMenu();
+    }
+
+    function renderCharacterMenu() {
+      const container = document.getElementById('char-cards-container');
+      container.innerHTML = '';
+      characters.forEach(char => {
+        const isDone = completedChars[char.id];
+        const card = document.createElement('div');
+        card.className = `char-card ${isDone ? 'completed' : ''}`;
+        card.onclick = () => openProfile(char.id);
+        card.innerHTML = `
+          <div>
+            <div class="char-header">
+              <span class="char-name">${char.name}</span>
+              <span class="status-tag ${isDone ? 'done' : ''}">${isDone ? '✓ Completado' : '4 Conflictos'}</span>
+            </div>
+            <div class="badge">${char.context}</div>
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.4rem;">${char.shortDesc}</p>
+          </div>
+          <button class="btn-primary" style="width: 100%; margin-top: 1.2rem;">
+            ${isDone ? 'Volver a Explorar' : 'Conocer Historia'}
+          </button>
+        `;
+        container.appendChild(card);
+      });
+
+      renderGlobalSummary();
+    }
+
+    function renderGlobalSummary() {
+      const panel = document.getElementById('global-stats-panel');
+      const totalDecisions = decisionStats.evasion + decisionStats.confrontacion + decisionStats.redes;
+      if (totalDecisions === 0) {
+        panel.style.display = 'none';
+        return;
+      }
+
+      const pEvasion = Math.round((decisionStats.evasion / totalDecisions) * 100);
+      const pConf = Math.round((decisionStats.confrontacion / totalDecisions) * 100);
+      const pRedes = Math.round((decisionStats.redes / totalDecisions) * 100);
+      const allCompleted = Object.keys(completedChars).length === characters.length;
+
+      panel.style.display = 'block';
+      panel.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <h3 style="margin: 0; color: var(--primary);">Balance de Estrategias Elegidas (${totalDecisions} decisiones)</h3>
+          ${allCompleted ? '<span class="status-tag done">✓ ¡Las 3 trayectorias completadas!</span>' : ''}
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0.4rem 0 1rem;">
+          Distribución estadística de las respuestas seleccionadas a lo largo del simulador:
+        </p>
+
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>Activación de Redes y Protocolos Institucionales</span>
+            <strong style="color: var(--success);">${decisionStats.redes} (${pRedes}%)</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${pRedes}%; background: var(--success);"></div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>Evasión, Silencio o Sometimiento</span>
+            <strong style="color: var(--warning);">${decisionStats.evasion} (${pEvasion}%)</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${pEvasion}%; background: var(--warning);"></div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>Confrontación Individual o Reacción Punitiva</span>
+            <strong style="color: var(--accent);">${decisionStats.confrontacion} (${pConf}%)</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${pConf}%; background: var(--accent);"></div>
+          </div>
+        </div>
+
+        ${allCompleted ? `
+          <div class="debate-box" style="margin-top: 1.2rem;">
+            <strong>Síntesis Interdisciplinaria Final:</strong>
+            Mientras que en Fátima y Martina la activación de redes institucionales (ESI, Ley 26.657, protocolos provinciales) logra abrir vías de resguardo, en Lautaro el entorno precarizado y los mandatos de masculinidad obstruyen incluso los intentos de intervención, evidenciando por qué las estadísticas exigen políticas activas de cuidado.
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function openProfile(charId) {
+      currentChar = characters.find(c => c.id === charId);
+      currentConflictIndex = 0;
+
+      document.getElementById('prof-context').textContent = currentChar.context;
+      document.getElementById('prof-title').textContent = `Carta de Perfil: ${currentChar.name}`;
+
+      const bannerWrap = document.getElementById('prof-banner-wrap');
+      const bannerImg = document.getElementById('prof-image');
+      const bannerCaption = document.getElementById('prof-image-caption');
+      if (currentChar.image) {
+        bannerWrap.style.display = 'block';
+        bannerImg.src = currentChar.image;
+        bannerImg.alt = currentChar.imageCaption || currentChar.name;
+        bannerCaption.textContent = currentChar.imageCaption || '';
+      } else {
+        bannerWrap.style.display = 'none';
+      }
+
+      document.getElementById('prof-story').textContent = currentChar.extendedStory;
+      document.getElementById('prof-family').textContent = currentChar.family;
+      document.getElementById('prof-interests').textContent = currentChar.interests;
+      document.getElementById('prof-vulnerability').textContent = currentChar.vulnerability;
+
+      document.getElementById('character-select-screen').style.display = 'none';
+      document.getElementById('gameplay-screen').style.display = 'none';
+      document.getElementById('profile-screen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function beginConflicts() {
+      document.getElementById('profile-screen').style.display = 'none';
+      document.getElementById('gameplay-screen').style.display = 'block';
+      renderConflict();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showProfileAgain() {
+      document.getElementById('gameplay-screen').style.display = 'none';
+      document.getElementById('profile-screen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToMenu() {
+      document.getElementById('gameplay-screen').style.display = 'none';
+      document.getElementById('profile-screen').style.display = 'none';
+      document.getElementById('character-select-screen').style.display = 'block';
+      renderCharacterMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderConflict() {
+      const conflict = currentChar.conflicts[currentConflictIndex];
+      document.getElementById('game-char-context').textContent = currentChar.context;
+      document.getElementById('game-char-title').textContent = currentChar.name;
+      document.getElementById('game-progress').textContent = `Conflicto ${currentConflictIndex + 1} de ${currentChar.conflicts.length}`;
+
+      document.getElementById('conflict-title').textContent = conflict.title;
+      document.getElementById('conflict-desc').textContent = conflict.desc;
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      const consequenceContainer = document.getElementById('consequence-container');
+      consequenceContainer.style.display = 'none';
+      consequenceContainer.innerHTML = '';
+
+      conflict.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-card';
+        btn.innerHTML = `
+          <span class="option-title">${opt.title}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.onclick = () => selectOption(idx, btn);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function toggleOtherOptions(btnElement) {
+      const panel = document.getElementById('other-options-panel');
+      if (panel.style.display === 'none') {
+        panel.style.display = 'block';
+        btnElement.textContent = 'Ocultar las otras opciones ▲';
+      } else {
+        panel.style.display = 'none';
+        btnElement.textContent = 'Explorar qué hubiera pasado con las otras opciones ▼';
+      }
+    }
+
+    function selectOption(optionIdx, selectedBtn) {
+      const conflict = currentChar.conflicts[currentConflictIndex];
+      const chosenOption = conflict.options[optionIdx];
+
+      if (chosenOption.category && decisionStats[chosenOption.category] !== undefined) {
+        decisionStats[chosenOption.category]++;
+        localStorage.setItem('debates_decision_stats', JSON.stringify(decisionStats));
+      }
+
+      const allBtns = document.querySelectorAll('.option-card');
+      allBtns.forEach(b => {
+        b.disabled = true;
+        b.classList.remove('selected');
+      });
+      selectedBtn.classList.add('selected');
+
+      const otherOptions = conflict.options.filter((_, idx) => idx !== optionIdx);
+      const otherOptionsHtml = otherOptions.map(o => `
+        <div class="other-opt-item">
+          <strong style="color: var(--primary);">${o.title}:</strong>
+          <span style="color: var(--text-muted);">${formatGlossaryTerms(o.consequence)}</span>
+        </div>
+      `).join('');
+
+      const isLastConflict = currentConflictIndex === currentChar.conflicts.length - 1;
+      const consequenceContainer = document.getElementById('consequence-container');
+      consequenceContainer.style.display = 'block';
+
+      let nextButtonHtml = '';
+      let debateHtml = '';
+
+      if (!isLastConflict) {
+        nextButtonHtml = `<button class="btn-primary" onclick="nextConflict()">Siguiente Conflicto →</button>`;
+      } else {
+        completedChars[currentChar.id] = true;
+        localStorage.setItem('debates_completed_chars', JSON.stringify(completedChars));
+
+        if (currentChar.hasCriticalEnding) {
+          nextButtonHtml = `<button class="btn-primary" style="background: var(--accent); color: white;" onclick="showCriticalEnding()">Ver Desenlace de la Trayectoria →</button>`;
+        } else {
+          debateHtml = `
+            <div class="debate-box">
+              <strong>Preguntas Disparadoras para Debate Grupal:</strong>
+              <ul class="styled-list" style="margin-top: 0.3rem;">
+                ${currentChar.debateQuestions.map(q => `<li>${q}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+          nextButtonHtml = `<button class="btn-primary" onclick="returnToMenu()">Finalizar Historia y Volver al Menú</button>`;
+        }
+      }
+
+      consequenceContainer.innerHTML = `
+        <div class="consequence-box">
+          <h4 style="color: var(--success); margin-bottom: 0.4rem;">¿Qué ocurrió y cuál es su sustento empírico?</h4>
+          <p>${formatGlossaryTerms(chosenOption.consequence)}</p>
+
+          <div style="margin-top: 1rem;">
+            <button class="btn-secondary" style="font-size: 0.85rem; width: 100%; text-align: left;" onclick="toggleOtherOptions(this)">
+              Explorar qué hubiera pasado con las otras opciones ▼
+            </button>
+            <div id="other-options-panel" class="other-options-panel" style="display: none;">
+              ${otherOptionsHtml}
+            </div>
+          </div>
+
+          ${debateHtml}
+          ${nextButtonHtml}
+        </div>
+      `;
+
+      consequenceContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function nextConflict() {
+      currentConflictIndex++;
+      renderConflict();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showCriticalEnding() {
+      const consequenceContainer = document.getElementById('consequence-container');
+      consequenceContainer.innerHTML = `
+        <div class="consequence-box critical">
+          <h3 style="color: var(--accent); margin-top: 0;">Desenlace Crítico: La Masculinización del Riesgo Suicida</h3>
+          <p>
+            Independientemente de las elecciones individuales realizadas en la etapa final, el martes por la mañana la dirección de la escuela informa que <strong>Lautaro (15 años) se ha quitado la vida</strong>.
+          </p>
+          <p style="margin-top: 0.7rem;">
+            <strong>Fundamento Epidemiológico (UNICEF Monitor, 2026 / DEIS):</strong> En Argentina, el 90% de los suicidios adolescentes ocurre entre los 15 y 19 años, y la tasa en varones es 2,5 veces superior a la de las mujeres (triplicándose en contextos socioeconómicos vulnerables). Los mandatos de la masculinidad hegemónica reprimen el pedido de ayuda y camuflan el dolor tras la irritabilidad y el aislamiento, transformando la falta de redes institucionales en un factor letal.
+          </p>
+          <div class="debate-box">
+            <strong>Preguntas Disparadoras para Debate Grupal:</strong>
+            <ul class="styled-list" style="margin-top: 0.3rem;">
+              ${currentChar.debateQuestions.map(q => `<li>${q}</li>`).join('')}
+            </ul>
+          </div>
+          <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1rem;">
+            <button class="btn-primary" style="background: var(--accent); color: white;" onclick="goToReflection()">Ir al Protocolo de Prevención y Líneas de Ayuda →</button>
+            <button class="btn-secondary" style="margin-top: 1rem;" onclick="returnToMenu()">Volver a Personajes</button>
+          </div>
+        </div>
+      `;
+      consequenceContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function goToReflection() {
+      document.querySelectorAll('.tab-btn')[2].click();
+    }
+
+    renderCharacterMenu();
+  </script>
+</body>
+</html>

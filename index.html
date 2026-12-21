@@ -283,7 +283,7 @@
     .glossary-term {
       position: relative;
       display: inline-block;
-      color: #7dd3fc;
+      color: #38bdf8;
       border-bottom: 1px dashed var(--primary);
       cursor: help;
       font-weight: 600;
@@ -317,7 +317,7 @@
         bottom: 135%;
         left: 50%;
         transform: translateX(-50%);
-        width: 280px;
+        width: 300px;
       }
     }
 
@@ -748,6 +748,40 @@
       margin-bottom: 0.3rem;
     }
 
+    .urgent-help-box {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+    }
+
+    .urgent-help-box h4 {
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+      font-size: 1rem;
+    }
+
+    .urgent-help-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+    }
+
+    .urgent-pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .urgent-pill strong {
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
     .alert-banner {
       background: var(--accent-soft);
       border-left: 4px solid var(--accent);
@@ -895,7 +929,7 @@
           Este simulador interactivo constituye una herramienta pedagógica diseñada para abordar problemáticas estructurales en la escuela secundaria argentina: violencias invisibilizadas, discriminación, mandatos de género y salud mental adolescente.
         </p>
         <p style="margin-top: 0.8rem;">
-          La propuesta articula el <strong>análisis estadístico y epidemiológico</strong> (aportado desde el campo de la Matemática a partir de datos de UNICEF, INADI, OPS/OMS y el Ministerio de Salud) con el <strong>diseño computacional de narrativas ramificadas</strong>, permitiendo que estudiantes y docentes experimenten las consecuencias reales de las decisiones institucionales y vinculares.
+          La propuesta articula el <strong>análisis estadístico y epidemiológico</strong> (aportado desde el campo de la Matemática a partir de datos de UNICEF, INADI, OPS/OMS y el Ministerio de Salud) con el <strong>diseño computacional de <span class="glossary-term" tabindex="0" onclick="toggleTooltipMobile(event, this)">narrativas ramificadas<span class="tooltip-card"><strong>Narrativas Ramificadas (Computación)</strong>Estructura narrativa interactiva (modelada como un árbol o grafo dirigido) donde cada decisión o entrada del usuario determina qué camino, estado o desenlace se ejecuta en el sistema.</span></span></strong>, permitiendo que estudiantes y docentes experimenten <strong>posibles consecuencias reales según datos estadísticos</strong> de las decisiones institucionales y vinculares.
         </p>
       </div>
 
@@ -903,15 +937,18 @@
         <div class="card">
           <h2>Ejes Teóricos del Dispositivo</h2>
           <ul class="styled-list">
-            <li><strong>Normalidad y Alteridad (J. V. Marqués & E. Leach):</strong> Deconstrucción de lo "natural" frente a lo socialmente construido y categorización del "otro" (xenofobia y clasismo).</li>
-            <li><strong>Violencia Simbólica y Micromachismos (S. Chejter & L. Bonino):</strong> Identificación de prácticas de dominación sutiles: utilitarios, encubiertos, coercitivos y de crisis.</li>
-            <li><strong>Contrapedagogías de la Crueldad (R. Segato):</strong> La empatía y la responsabilidad afectiva frente a la insensibilidad social.</li>
+            <li><strong>Normalidad y Alteridad (J. V. Marqués & E. Leach):</strong> Deconstrucción de lo "naturalizado" frente a lo socialmente construido y categorización del "otro" (xenofobia y clasismo).</li>
+            <li><strong>Violencia Simbólica y Micromachismos (S. Chejter & L. Bonino):</strong> Identificación de prácticas de dominación sutiles: encubiertos, coercitivos y de crisis.</li>
+            <li><strong>Contrapedagogías de la Crueldad (R. Segato):</strong> Frente a las <em>pedagogías de la crueldad</em> —prácticas y mandatos que deshumanizan y cosifican la vida—, la contrapedagogía propone un proyecto histórico de los vínculos basado en la empatía, el cuidado y la reciprocidad.</li>
             <li><strong>Cambio de Paradigma (T. Kuhn):</strong> Transición del modelo tutelar-punitivo hacia el paradigma de Derechos Humanos.</li>
           </ul>
         </div>
 
         <div class="card">
-          <h2>Marco Normativo Aplicado</h2>
+          <h2>Marco Normativo Aplicado en La Pampa</h2>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+            Normativas vigentes y de aplicación en la provincia de La Pampa (se aclara su marco territorial ya que su cumplimiento efectivo no está garantizado en todas las instituciones):
+          </p>
           <ul class="styled-list">
             <li><strong>Ley N° 26.150:</strong> Educación Sexual Integral (ESI).</li>
             <li><strong>Ley N° 26.657:</strong> Ley Nacional de Salud Mental (prohibición de patologizar por origen o padecimiento transitorio).</li>
@@ -926,7 +963,7 @@
       <div class="card" style="text-align: center;">
         <h2>Mecánica del Simulador</h2>
         <p>
-          Seleccioná uno de los <strong>3 perfiles adolescentes</strong> para conocer su historia de vida, su entorno familiar y sus intereses. Luego atravesarás <strong>4 conflictos escolares</strong> con <strong>3 cartas de acción</strong> que representan distintas respuestas posibles ante cada dilema.
+          Seleccioná uno de los <strong>3 casos de estudio de estudiantes</strong> para conocer su historia de vida, su entorno familiar y sus intereses. Luego atravesarás <strong>4 situaciones conflictivas</strong> con <strong>3 cartas de acción</strong> que presentan el dilema y distintas respuestas posibles.
         </p>
         <button class="btn-primary" onclick="document.querySelectorAll('.tab-btn')[1].click()">Comenzar a Jugar →</button>
       </div>
@@ -934,11 +971,11 @@
 
     <!-- PESTAÑA 2: JUEGO DE CARTAS -->
     <section id="juego" class="tab-content">
-      <!-- Pantalla 1: Selección de Personaje -->
+      <!-- Pantalla 1: Selección de Caso -->
       <div id="character-select-screen">
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-            <h2 style="border: none; margin: 0; padding: 0;">Seleccioná una Trayectoria Escolar</h2>
+            <h2 style="border: none; margin: 0; padding: 0;">Seleccioná un Caso de Estudio</h2>
             <button class="btn-secondary" onclick="resetProgress()" style="font-size: 0.8rem;">Reiniciar Progreso</button>
           </div>
           <p style="margin-top: 0.5rem;">Explorá la historia previa y los dilemas de cada estudiante. Elegí en cada escena lo que creés que haría el personaje o lo que consideres más conveniente.</p>
@@ -949,20 +986,20 @@
         </div>
       </div>
 
-      <!-- Pantalla 2: Carta de Perfil (Contexto Biográfico previo) -->
+      <!-- Pantalla 2: Carta de Presentación (Contexto Biográfico previo) -->
       <div id="profile-screen" style="display: none;">
         <div class="card">
           <div class="game-topbar">
             <div>
               <span class="badge" id="prof-context">Contexto</span>
-              <h2 id="prof-title" style="border: none; margin: 0; padding: 0;">Carta de Perfil</h2>
+              <h2 id="prof-title" style="border: none; margin: 0; padding: 0;">Historia del Estudiante</h2>
             </div>
             <button class="btn-secondary" onclick="returnToMenu()">← Volver al Menú</button>
           </div>
 
           <div class="profile-sheet">
             <div class="profile-banner-wrap" id="prof-banner-wrap">
-              <img id="prof-image" class="profile-banner-img" src="" alt="Entorno cotidiano del personaje" />
+              <img id="prof-image" class="profile-banner-img" src="" alt="Entorno cotidiano del estudiante" />
               <div class="profile-banner-caption" id="prof-image-caption"></div>
             </div>
 
@@ -985,34 +1022,35 @@
             </div>
 
             <div style="text-align: right;">
-              <button class="btn-primary" onclick="beginConflicts()">Comenzar Conflictos de esta Trayectoria →</button>
+              <button class="btn-primary" onclick="beginConflicts()">Comenzar Situaciones de esta Historia →</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Pantalla 3: Juego Activo (Conflictos) -->
+      <!-- Pantalla 3: Juego Activo (Situaciones Conflictivas) -->
       <div id="gameplay-screen" style="display: none;">
         <div class="card">
           <div class="game-topbar">
             <div>
               <span class="badge" id="game-char-context">Contexto</span>
-              <h2 id="game-char-title" style="border: none; margin: 0; padding: 0;">Personaje</h2>
+              <h2 id="game-char-title" style="border: none; margin: 0; padding: 0;">Estudiante</h2>
             </div>
             <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-              <span id="game-progress" style="font-weight: 700; color: var(--primary); margin-right: 0.4rem;">Conflicto 1 de 4</span>
-              <button class="btn-secondary" onclick="showProfileAgain()">Ver Perfil</button>
+              <span id="game-progress" style="font-weight: 700; color: var(--primary); margin-right: 0.4rem;">Situación 1 de 4</span>
+              <button class="btn-secondary" id="btn-prev-conflict" onclick="prevConflict()" style="display: none;">← Situación Anterior</button>
+              <button class="btn-secondary" onclick="showProfileAgain()">Ver Historia</button>
               <button class="btn-secondary" onclick="returnToMenu()">← Menú</button>
             </div>
           </div>
 
           <div class="conflict-box">
-            <h3 id="conflict-title" style="margin-top: 0; color: var(--warning);">Título del Conflicto</h3>
+            <h3 id="conflict-title" style="margin-top: 0; color: var(--warning);">Título de la Situación</h3>
             <p id="conflict-desc"></p>
           </div>
 
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem;">
-            <h3 style="margin: 0;">¿Cómo responde ante esta situación?</h3>
+            <h3 style="margin: 0;">Cartas de acción: ¿cómo responde ante esta situación?</h3>
             <span style="font-size: 0.8rem; color: var(--text-muted);">💡 Tocá o pasá el cursor sobre los términos subrayados</span>
           </div>
           <div class="options-grid" id="options-container"></div>
@@ -1028,7 +1066,7 @@
         <span class="badge">Aporte Estadístico • Evidencia Empírica</span>
         <h2>Indicadores Clave en el Ámbito Escolar y Adolescente</h2>
         <p style="color: var(--text-muted); font-size: 0.92rem;">
-          Variables cuantitativas relevadas por organismos oficiales (INADI, UNICEF Argentina, OPS/OMS y Defensoría del Pueblo) que fundamentan los conflictos y desenlaces del simulador:
+          Variables cuantitativas relevadas por organismos oficiales (INADI, UNICEF Argentina, OPS/OMS y Defensoría del Pueblo) que fundamentan las situaciones y posibles consecuencias del simulador:
         </p>
 
         <div class="stats-dashboard">
@@ -1249,7 +1287,7 @@
       },
       "pedagogía de la crueldad": {
         title: "Pedagogía de la Crueldad (Rita Segato)",
-        desc: "Procesos culturales y sociales que entrenan a las personas —especialmente a los varones— para naturalizar el sufrimiento ajeno y reprimir la empatía."
+        desc: "Prácticas culturales y mandatos que enseñan a deshumanizar y cosificar la vida, habituando a las personas a la insensibilidad frente al sufrimiento ajeno."
       },
       "Grooming": {
         title: "Grooming (Ley N° 26.904)",
@@ -1306,7 +1344,7 @@
         hasCriticalEnding: false,
         conflicts: [
           {
-            title: "Conflicto 1: La barrera del lenguaje y la xenofobia",
+            title: "Situación 1: La barrera del lenguaje y la xenofobia",
             desc: "Durante una clase de Lengua y Literatura, la profesora pide leer en voz alta un fragmento de un cuento latinoamericano. Fátima, a quien le apasiona la lectura, levanta la mano con entusiasmo. Apenas pronuncia las primeras oraciones con su acento guaraní, un grupo del fondo comienza a imitar su tonada entre carcajadas y a murmurar insultos xenófobos: 'Andá a leer a tu país, acá no se te entiende nada'. La docente interrumpe pidiendo silencio de manera general, sin detenerse en la agresión, mientras todo el curso observa en tensión.",
             options: [
               {
@@ -1330,7 +1368,7 @@
             ]
           },
           {
-            title: "Conflicto 2: Exclusión en el trabajo colaborativo",
+            title: "Situación 2: Exclusión en el trabajo colaborativo",
             desc: "Para el proyecto integrador del trimestre, los estudiantes deben armar equipos de cuatro personas. Nadie invita a Fátima y queda última en el aula. El profesor decide asignarla por sorteo a un grupo ya conformado. Desde el primer día, sus integrantes crean un chat paralelo sin ella, no le responden cuando pide bibliografía y, la noche previa a la entrega, la eliminan de los permisos de edición del documento compartido en Google Drive, dejándola fuera de la carátula.",
             options: [
               {
@@ -1354,7 +1392,7 @@
             ]
           },
           {
-            title: "Conflicto 3: Paternalismo Institucional",
+            title: "Situación 3: Paternalismo Institucional",
             desc: "Tras conocerse los episodios de exclusión, un directivo cita a Fátima a su oficina. Lejos de escuchar su perspectiva, adopta un tono condescendiente: la trata en diminutivo ('nenita', 'pobrecita'), le entrega fotocopias de nivel primario asumiendo que tiene déficit de comprensión por su origen paraguayo y le sugiere cambiar de orientación escolar sin consultarle ni revisar su boletín de abanderada.",
             options: [
               {
@@ -1378,7 +1416,7 @@
             ]
           },
           {
-            title: "Conflicto 4: Deserción por crisis económica",
+            title: "Situación 4: Deserción por crisis económica",
             desc: "A mitad de año, la familia donde Carmen (la madre de Fátima) trabajaba como empleada doméstica se muda de provincia y pierde su principal ingreso fijo. Con el alquiler atrasado y sin red familiar en Santa Rosa, Fátima comienza a acompañarla a limpiar oficinas y casas particulares hasta altas horas de la noche. Empieza a faltar tres veces por semana y se queda dormida en el banco los días que logra asistir.",
             options: [
               {
@@ -1421,7 +1459,7 @@
         hasCriticalEnding: false,
         conflicts: [
           {
-            title: "Conflicto 1: Violencia en el noviazgo",
+            title: "Situación 1: Violencia en el noviazgo",
             desc: "Martina inicia un noviazgo con Tomás, un compañero de un año superior muy popular en el colegio. Al principio se muestra atento y protector, pero al mes empieza a revisarle el celular en los recreos y a exigirle las contraseñas de Instagram bajo el argumento de que 'si no hay nada que ocultar, no hay secretos'. Le cuestiona cómo se viste para ir a bailar y le pide que deje de juntarse con sus mejores amigas porque 'le llenan la cabeza'.",
             options: [
               {
@@ -1445,7 +1483,7 @@
             ]
           },
           {
-            title: "Conflicto 2: La trampa del Grooming",
+            title: "Situación 2: La trampa del Grooming",
             desc: "Con el deseo de estudiar Diseño y armar su portfolio artístico, Martina acepta en Instagram la solicitud de una cuenta verificada de un supuesto 'fotógrafo de moda' joven que dice trabajar con marcas nacionales. Tras elogiar sus fotos durante semanas y ganarse su confianza, le ofrece una campaña paga pero le pide primero enviar imágenes íntimas 'para evaluar su perfil corporal'. Cuando Martina duda, el sujeto cambia de tono y la amenaza con difundir capturas editadas en las cuentas de su colegio.",
             options: [
               {
@@ -1469,7 +1507,7 @@
             ]
           },
           {
-            title: "Conflicto 3: Presión estética y ansiedad",
+            title: "Situación 3: Presión estética y ansiedad",
             desc: "En el último trimestre, la exigencia por mantener el promedio alto para ingresar a la universidad se suma a los comentarios constantes sobre el cuerpo dentro de su grupo social. Martina siente una presión asfixiante por sostener una figura extremadamente delgada. Empieza a saltearse el desayuno y el almuerzo, registra obsesivamente cada caloría en una aplicación y sufre taquicardia, falta de aire y temblores antes de cada evaluación escrita.",
             options: [
               {
@@ -1493,7 +1531,7 @@
             ]
           },
           {
-            title: "Conflicto 4: Revictimización grupal",
+            title: "Situación 4: Revictimización grupal",
             desc: "Tras filtrarse el incidente del acoso digital en los grupos de WhatsApp del colegio privado, la reacción del entorno se vuelve contra ella. Varios compañeros y hasta algunos padres en el grupo de familias instalan el rumor de que Martina 'se lo buscó por subir fotos provocativas y querer llamar la atención'. En los recreos, sus antiguas amigas se apartan y murmuran a sus espaldas.",
             options: [
               {
@@ -1536,7 +1574,7 @@
         hasCriticalEnding: true,
         conflicts: [
           {
-            title: "Conflicto 1: El mandato de la violencia física",
+            title: "Situación 1: El mandato de la violencia física",
             desc: "Durante la hora libre en el patio trasero de la escuela, un grupo de alumnos repetidores de cursos superiores rodea a Lautaro y a otro chico de su año. Entre empujones e insultos homofóbicos, lo desafían frente a todos: 'Si no te plantás ahora y le pegás, sos un cagón y no pisás más el barrio'. El clima se vuelve denso y todos sacan sus celulares para filmar la pelea.",
             options: [
               {
@@ -1560,7 +1598,7 @@
             ]
           },
           {
-            title: "Conflicto 2: Consumos problemáticos y escape",
+            title: "Situación 2: Consumos problemáticos y escape",
             desc: "Con su padre sin trabajo estable y discusiones diarias en su casa por falta de dinero, Lautaro pasa cada vez más horas en la esquina con su único grupo de amigos del barrio. Para tapar la angustia y el cansancio, los pibes empiezan a consumir alcohol y pastillas de manera habitual. Una noche le insisten en que tome con ellos para 'olvidarse de los quilombos un rato y no quedar afuera del grupo'.",
             options: [
               {
@@ -1584,7 +1622,7 @@
             ]
           },
           {
-            title: "Conflicto 3: El silencio emocional (Crisis encubierta)",
+            title: "Situación 3: El silencio emocional (Crisis encubierta)",
             desc: "En las semanas siguientes, Lautaro deja de ir a entrenar al club de fútbol del barrio y le regala a su hermano menor su bien más preciado: la camiseta firmada que guardaba desde chico, diciéndole 'ya no la voy a necesitar'. En la escuela entrega las hojas en blanco, baja abruptamente sus notas y pasa las mañanas con la cabeza apoyada sobre el pupitre. Cuando le preguntan qué tiene, responde cortante que 'está todo bien'.",
             options: [
               {
@@ -1608,7 +1646,7 @@
             ]
           },
           {
-            title: "Conflicto 4: Ausencia de intervención institucional",
+            title: "Situación 4: Ausencia de intervención institucional",
             desc: "Lautaro deja de asistir por completo a la escuela durante diez días seguidos. En la institución, el equipo de orientación está desbordado atendiendo múltiples emergencias con un solo profesional para tres turnos, lo que demora la activación del protocolo de seguimiento territorial y ausentismo prolongado.",
             options: [
               {
@@ -1643,6 +1681,8 @@
       confrontacion: 0,
       redes: 0
     };
+    // Guarda qué opción se eligió en cada situación para poder retroceder y revisarla
+    let selectedHistory = {};
 
     function openTab(tabId, btnElement) {
       document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
@@ -1655,6 +1695,7 @@
     function resetProgress() {
       completedChars = {};
       decisionStats = { evasion: 0, confrontacion: 0, redes: 0 };
+      selectedHistory = {};
       localStorage.removeItem('debates_completed_chars');
       localStorage.removeItem('debates_decision_stats');
       renderCharacterMenu();
@@ -1672,7 +1713,7 @@
           <div>
             <div class="char-header">
               <span class="char-name">${char.name}</span>
-              <span class="status-tag ${isDone ? 'done' : ''}">${isDone ? '✓ Completado' : '4 Conflictos'}</span>
+              <span class="status-tag ${isDone ? 'done' : ''}">${isDone ? '✓ Completado' : '4 Situaciones'}</span>
             </div>
             <div class="badge">${char.context}</div>
             <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.4rem;">${char.shortDesc}</p>
@@ -1704,7 +1745,7 @@
       panel.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
           <h3 style="margin: 0; color: var(--primary);">Balance de Estrategias Elegidas (${totalDecisions} decisiones)</h3>
-          ${allCompleted ? '<span class="status-tag done">✓ ¡Las 3 trayectorias completadas!</span>' : ''}
+          ${allCompleted ? '<span class="status-tag done">✓ ¡Los 3 casos completados!</span>' : ''}
         </div>
         <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0.4rem 0 1rem;">
           Distribución estadística de las respuestas seleccionadas a lo largo del simulador:
@@ -1754,7 +1795,7 @@
       currentConflictIndex = 0;
 
       document.getElementById('prof-context').textContent = currentChar.context;
-      document.getElementById('prof-title').textContent = `Carta de Perfil: ${currentChar.name}`;
+      document.getElementById('prof-title').textContent = `Historia del Estudiante: ${currentChar.name}`;
 
       const bannerWrap = document.getElementById('prof-banner-wrap');
       const bannerImg = document.getElementById('prof-image');
@@ -1804,7 +1845,13 @@
       const conflict = currentChar.conflicts[currentConflictIndex];
       document.getElementById('game-char-context').textContent = currentChar.context;
       document.getElementById('game-char-title').textContent = currentChar.name;
-      document.getElementById('game-progress').textContent = `Conflicto ${currentConflictIndex + 1} de ${currentChar.conflicts.length}`;
+      document.getElementById('game-progress').textContent = `Situación ${currentConflictIndex + 1} de ${currentChar.conflicts.length}`;
+
+      // Mostrar/ocultar botón de retroceder
+      const prevBtn = document.getElementById('btn-prev-conflict');
+      if (prevBtn) {
+        prevBtn.style.display = currentConflictIndex > 0 ? 'inline-block' : 'none';
+      }
 
       document.getElementById('conflict-title').textContent = conflict.title;
       document.getElementById('conflict-desc').textContent = conflict.desc;
@@ -1816,6 +1863,9 @@
       consequenceContainer.style.display = 'none';
       consequenceContainer.innerHTML = '';
 
+      const historyKey = `${currentChar.id}_${currentConflictIndex}`;
+      const savedOptionIdx = selectedHistory[historyKey];
+
       conflict.options.forEach((opt, idx) => {
         const btn = document.createElement('button');
         btn.className = 'option-card';
@@ -1823,9 +1873,17 @@
           <span class="option-title">${opt.title}</span>
           <span>${opt.text}</span>
         `;
-        btn.onclick = () => selectOption(idx, btn);
+        btn.onclick = () => selectOption(idx, btn, false);
         optionsContainer.appendChild(btn);
       });
+
+      // Si el usuario ya había respondido esta situación y volvió atrás, la mostramos resuelta para que pueda revisar
+      if (savedOptionIdx !== undefined) {
+        const allBtns = document.querySelectorAll('.option-card');
+        if (allBtns[savedOptionIdx]) {
+          selectOption(savedOptionIdx, allBtns[savedOptionIdx], true);
+        }
+      }
     }
 
     function toggleOtherOptions(btnElement) {
@@ -1839,13 +1897,17 @@
       }
     }
 
-    function selectOption(optionIdx, selectedBtn) {
+    function selectOption(optionIdx, selectedBtn, isReview = false) {
       const conflict = currentChar.conflicts[currentConflictIndex];
       const chosenOption = conflict.options[optionIdx];
+      const historyKey = `${currentChar.id}_${currentConflictIndex}`;
 
-      if (chosenOption.category && decisionStats[chosenOption.category] !== undefined) {
-        decisionStats[chosenOption.category]++;
-        localStorage.setItem('debates_decision_stats', JSON.stringify(decisionStats));
+      if (!isReview) {
+        selectedHistory[historyKey] = optionIdx;
+        if (chosenOption.category && decisionStats[chosenOption.category] !== undefined) {
+          decisionStats[chosenOption.category]++;
+          localStorage.setItem('debates_decision_stats', JSON.stringify(decisionStats));
+        }
       }
 
       const allBtns = document.querySelectorAll('.option-card');
@@ -1871,13 +1933,13 @@
       let debateHtml = '';
 
       if (!isLastConflict) {
-        nextButtonHtml = `<button class="btn-primary" onclick="nextConflict()">Siguiente Conflicto →</button>`;
+        nextButtonHtml = `<button class="btn-primary" onclick="nextConflict()">Siguiente Situación →</button>`;
       } else {
         completedChars[currentChar.id] = true;
         localStorage.setItem('debates_completed_chars', JSON.stringify(completedChars));
 
         if (currentChar.hasCriticalEnding) {
-          nextButtonHtml = `<button class="btn-primary" style="background: var(--accent); color: white;" onclick="showCriticalEnding()">Ver Desenlace de la Trayectoria →</button>`;
+          nextButtonHtml = `<button class="btn-primary" style="background: var(--accent); color: white;" onclick="showCriticalEnding()">Ver Desenlace de la Historia →</button>`;
         } else {
           debateHtml = `
             <div class="debate-box">
@@ -1906,11 +1968,24 @@
           </div>
 
           ${debateHtml}
-          ${nextButtonHtml}
+          <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center;">
+            ${currentConflictIndex > 0 ? `<button class="btn-secondary" style="margin-top: 1rem;" onclick="prevConflict()">← Situación Anterior</button>` : ''}
+            ${nextButtonHtml}
+          </div>
         </div>
       `;
 
-      consequenceContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (!isReview) {
+        consequenceContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function prevConflict() {
+      if (currentConflictIndex > 0) {
+        currentConflictIndex--;
+        renderConflict();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function nextConflict() {
@@ -1930,6 +2005,19 @@
           <p style="margin-top: 0.7rem;">
             <strong>Fundamento Epidemiológico (UNICEF Monitor, 2026 / DEIS):</strong> En Argentina, el 90% de los suicidios adolescentes ocurre entre los 15 y 19 años, y la tasa en varones es 2,5 veces superior a la de las mujeres (triplicándose en contextos socioeconómicos vulnerables). Los mandatos de la masculinidad hegemónica reprimen el pedido de ayuda y camuflan el dolor tras la irritabilidad y el aislamiento, transformando la falta de redes institucionales en un factor letal.
           </p>
+
+          <div class="urgent-help-box">
+            <h4>📞 Atención y Prevención del Suicidio (Gratuita • 24 hs)</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Si vos, un compañero, estudiante o familiar está atravesando una crisis emocional, no están solos. Podés comunicarte de forma inmediata y confidencial:
+            </p>
+            <div class="urgent-help-numbers">
+              <div class="urgent-pill"><strong>136</strong> — Línea de Prevención del Suicidio (La Pampa)</div>
+              <div class="urgent-pill"><strong>132</strong> — Consumos Problemáticos (La Pampa)</div>
+              <div class="urgent-pill"><strong>0800-345-1435</strong> — Línea Nacional</div>
+            </div>
+          </div>
+
           <div class="debate-box">
             <strong>Preguntas Disparadoras para Debate Grupal:</strong>
             <ul class="styled-list" style="margin-top: 0.3rem;">
@@ -1938,7 +2026,8 @@
           </div>
           <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1rem;">
             <button class="btn-primary" style="background: var(--accent); color: white;" onclick="goToReflection()">Ir al Protocolo de Prevención y Líneas de Ayuda →</button>
-            <button class="btn-secondary" style="margin-top: 1rem;" onclick="returnToMenu()">Volver a Personajes</button>
+            <button class="btn-secondary" style="margin-top: 1rem;" onclick="prevConflict()">← Situación Anterior</button>
+            <button class="btn-secondary" style="margin-top: 1rem;" onclick="returnToMenu()">Volver a Casos</button>
           </div>
         </div>
       `;

@@ -51,7 +51,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
+    }
+
+    .info-trigger-btn {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.14);
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .info-trigger-btn:hover {
+      background: var(--primary);
+      color: #0f172a;
+      transform: scale(1.08);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
     }
 
     .header-logo-wrap {
@@ -98,7 +125,8 @@
     }
 
     /* Modal / Lightbox para ver el logo ampliado */
-    .logo-modal {
+    .logo-modal,
+    .about-modal {
       display: none;
       position: fixed;
       inset: 0;
@@ -108,11 +136,15 @@
       align-items: center;
       justify-content: center;
       padding: 1.2rem;
-      cursor: zoom-out;
       animation: fadeIn 0.2s ease;
     }
 
-    .logo-modal.open {
+    .logo-modal {
+      cursor: zoom-out;
+    }
+
+    .logo-modal.open,
+    .about-modal.open {
       display: flex;
     }
 
@@ -148,13 +180,14 @@
       text-align: center;
     }
 
-    .logo-modal-close {
+    .logo-modal-close,
+    .about-modal-close {
       position: absolute;
-      top: 0.65rem;
-      right: 0.65rem;
+      top: 0.75rem;
+      right: 0.75rem;
       background: #0f172a;
       color: #f8fafc;
-      border: none;
+      border: 1px solid var(--border);
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -167,8 +200,93 @@
       transition: background 0.2s ease;
     }
 
-    .logo-modal-close:hover {
+    .logo-modal-close:hover,
+    .about-modal-close:hover {
       background: var(--accent);
+    }
+
+    /* Modal Acerca del Proyecto */
+    .about-modal-card {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      max-width: min(680px, 94vw);
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      position: relative;
+      cursor: default;
+    }
+
+    .about-modal-card h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-bottom: 0.35rem;
+      padding-right: 2rem;
+    }
+
+    .about-section {
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .about-section h3 {
+      color: #e2e8f0;
+      font-size: 1.02rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .about-section p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.7rem;
+    }
+
+    .author-card {
+      background: #162032;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .author-card.math {
+      border-left-color: var(--purple);
+    }
+
+    .author-name {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .author-role {
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .author-card.math .author-role {
+      color: #d8b4fe;
+    }
+
+    .about-highlight {
+      margin-top: 1.1rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+      color: #e0f2fe;
     }
 
     nav {
@@ -855,6 +973,10 @@
         height: 86px;
       }
 
+      .about-modal-card {
+        padding: 1.3rem 1.2rem;
+      }
+
       nav {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -893,6 +1015,7 @@
 
   <header>
     <div class="header-inner">
+      <button class="info-trigger-btn" onclick="openAboutModal()" title="Acerca de este proyecto y sus autores" aria-label="Acerca de este proyecto y sus autores">i</button>
       <div class="header-logo-wrap" onclick="openLogoModal()" title="Hacé clic para ampliar el escudo">
         <img src="logo_unlpam.png" alt="Escudo Facultad de Ciencias Exactas y Naturales - UNLPam" class="header-logo" />
       </div>
@@ -902,6 +1025,61 @@
       </div>
     </div>
   </header>
+
+  <!-- Modal Acerca del Proyecto -->
+  <div id="about-modal" class="about-modal" onclick="closeAboutModal()">
+    <div class="about-modal-card" onclick="event.stopPropagation()">
+      <button class="about-modal-close" onclick="closeAboutModal()" aria-label="Cerrar información">✕</button>
+      <span class="badge">Sobre este Dispositivo</span>
+      <h2>Acerca del Proyecto y Equipo Realizador</h2>
+      <p style="font-size: 0.9rem; color: var(--text-muted);">
+        Seminario-Taller <strong>Debates Contemporáneos</strong> • Facultad de Ciencias Exactas y Naturales • Universidad Nacional de La Pampa (UNLPam)
+      </p>
+
+      <div class="about-section">
+        <h3>🎯 Propósito y Contexto Académico</h3>
+        <p>
+          Este sitio web fue diseñado y desarrollado como <strong>trabajo final de la materia Debates Contemporáneos</strong>. Su objetivo es transformar problemáticas sociales complejas —como las violencias naturalizadas, la discriminación, los mandatos de género y la salud mental— en una experiencia interactiva que invite a la reflexión crítica y al debate grupal en el aula, respaldada siempre por marcos normativos y evidencia estadística real.
+        </p>
+      </div>
+
+      <div class="about-section">
+        <h3>👥 Destinatarios</h3>
+        <p>
+          La propuesta está pensada especialmente para <strong>estudiantes de nivel secundario de 4° año (aproximadamente 15 años)</strong>, aunque también resulta un recurso útil para docentes, equipos de orientación y futuros formadores. Las historias, dilemas y decisiones del simulador están construidos con un lenguaje cercano y situaciones cotidianas que permiten empatizar, cuestionar prejuicios y reconocer redes de apoyo.
+        </p>
+      </div>
+
+      <div class="about-section">
+        <h3>🤝 Enfoque Interdisciplinario</h3>
+        <p>
+          El proyecto combina saberes de dos campos de la formación docente: la <strong>Computación</strong> (mediante el diseño web interactivo y la estructura de narrativas ramificadas) y la <strong>Matemática</strong> (a través del análisis, la selección y la visualización de datos estadísticos y epidemiológicos de organismos oficiales).
+        </p>
+      </div>
+
+      <div class="about-section">
+        <h3>✨ Realizado por</h3>
+        <div class="authors-grid">
+          <div class="author-card">
+            <div class="author-name">Matías Martínez</div>
+            <div class="author-role">Profesorado en Computación</div>
+          </div>
+          <div class="author-card">
+            <div class="author-name">Martina Mezanzano</div>
+            <div class="author-role">Profesorado en Computación</div>
+          </div>
+          <div class="author-card math">
+            <div class="author-name">Gisela Leguizamón</div>
+            <div class="author-role">Profesorado en Matemática</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-highlight">
+        💡 <strong>Invitación pedagógica:</strong> No se trata de buscar "respuestas perfectas", sino de animarse a pensar qué hay detrás de cada decisión, cómo influye el entorno social y por qué la escucha empática y las instituciones presentes pueden cambiar una historia.
+      </div>
+    </div>
+  </div>
 
   <!-- Visor ampliado del escudo -->
   <div id="logo-modal" class="logo-modal" onclick="closeLogoModal()">
@@ -1250,6 +1428,14 @@
   </footer>
 
   <script>
+    function openAboutModal() {
+      document.getElementById('about-modal').classList.add('open');
+    }
+
+    function closeAboutModal() {
+      document.getElementById('about-modal').classList.remove('open');
+    }
+
     function openLogoModal() {
       document.getElementById('logo-modal').classList.add('open');
     }
@@ -1261,6 +1447,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeLogoModal();
+        closeAboutModal();
       }
     });
 
@@ -1681,7 +1868,6 @@
       confrontacion: 0,
       redes: 0
     };
-    // Guarda qué opción se eligió en cada situación para poder retroceder y revisarla
     let selectedHistory = {};
 
     function openTab(tabId, btnElement) {
@@ -1847,7 +2033,6 @@
       document.getElementById('game-char-title').textContent = currentChar.name;
       document.getElementById('game-progress').textContent = `Situación ${currentConflictIndex + 1} de ${currentChar.conflicts.length}`;
 
-      // Mostrar/ocultar botón de retroceder
       const prevBtn = document.getElementById('btn-prev-conflict');
       if (prevBtn) {
         prevBtn.style.display = currentConflictIndex > 0 ? 'inline-block' : 'none';
@@ -1877,7 +2062,6 @@
         optionsContainer.appendChild(btn);
       });
 
-      // Si el usuario ya había respondido esta situación y volvió atrás, la mostramos resuelta para que pueda revisar
       if (savedOptionIdx !== undefined) {
         const allBtns = document.querySelectorAll('.option-card');
         if (allBtns[savedOptionIdx]) {
